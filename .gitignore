@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# 本机设置、插件数据、AI 对话和回收站
+.obsidian/
+copilot/
+.trash/
+
+# 本地凭据
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
