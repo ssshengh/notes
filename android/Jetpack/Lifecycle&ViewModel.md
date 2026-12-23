@@ -7,8 +7,6 @@ aliases:
   - "[[android/lifecyle/基础|生命周期组件基础]]"
 ---
 
-
-
 # 生命周期组件以及 ViewModel
 
 ## Lifecycle
@@ -105,7 +103,7 @@ class MainActivity : ComponentActivity() {
 
 注意，上面还有一个关键点在于，我们还给`ClassWithLifecycle`添加了一个生命周期监听器，该监听器会根据生命周期执行我们的业务逻辑，同时它也会帮助 LiveData 传递事件信息。这个我们稍后再说。运行这个 Activity 之后我们能够从日志中看到：
 
-```
+```text
 2024-03-05 17:03:16.085  7765-7765  LifecycleObserver       com....apps.nowinandroid.demo.debug  I  [onCreate]
 2024-03-05 17:03:16.085  7765-7765  ClassWithLifecycle      com....apps.nowinandroid.demo.debug  I  [onCreate] state=CREATED
 2024-03-05 17:03:16.139  7765-7765  LifecycleObserver       com....apps.nowinandroid.demo.debug  I  [onResume]
@@ -286,7 +284,7 @@ public class ReportFragment extends Fragment {
 
 从上面的代码在可以看出 ReportFragment 中的各个生命周期都调用了`dispatch(Lifecycle.Event event)` 方法，传递了不同的**Event**的值，这个就是在Activity、Fragment的各个生命周期回调时，Lifecycle 所要处理的生命周期方法。
 
-在**dispatch(Lifecycle.Event event)**方法中最终调用了`((LifecycleRegistry) lifecycle).handleLifecycleEvent(event);`方法，我们点进去看一下：
+在 **`dispatch(Lifecycle.Event event)`** 方法中最终调用了`((LifecycleRegistry) lifecycle).handleLifecycleEvent(event);`方法，我们点进去看一下：
 
 ```java
 public void handleLifecycleEvent(@NonNull Lifecycle.Event event) {
@@ -630,7 +628,7 @@ public final Object onRetainNonConfigurationInstance() {
 
 上面代码也很清晰，实际上就是配置变化的时候，new 了一个 NonConfigurationInstances 存储 ViewModelStore，而存储一个 `mLastNonConfigurationInstances`**在这里**(他还存了其他的)的原因是为了获取到上一次保存的 ViewModelStore。
 
-在这里我们也能想明白为什么``ensureViewModelStore`命名为 ensure 了：因为实际上 ViewModelStore 在每次 Retain 的时候都会存储在父类的`mLastNonConfigurationInstances`中，但是子类的`mViewModelStore`只有在 ensure 之后才会正确获取到值；如果没有 ensure 的话，Retain 时就需要去父类的`mLastNonConfigurationInstances`中拿。
+在这里我们也能想明白为什么`ensureViewModelStore`命名为 ensure 了：因为实际上 ViewModelStore 在每次 Retain 的时候都会存储在父类的`mLastNonConfigurationInstances`中，但是子类的`mViewModelStore`只有在 ensure 之后才会正确获取到值；如果没有 ensure 的话，Retain 时就需要去父类的`mLastNonConfigurationInstances`中拿。
 
 至于图上的为什么 ViewModelStore 是在 destroy 之后才被 clear 掉就没法在应用层去看了。我们可以知道的是，父类的`mLastNonConfigurationInstances`是在`performResume`中置空的，而 Finish 之后也会调用他。
 
@@ -638,7 +636,7 @@ public final Object onRetainNonConfigurationInstance() {
 
 在上面我们知道问题的关键在于 ViewModelStore 以及 Activity，以及其接口 ViewModelProvider，我们就顺着这条线看就行。首先 ViewModelProvider 只是一个 Util 类，在上面的使用中，我们每次使用的时候给他创建一下。他的核心方法为下面三个：
 
-```java
+```kotlin
 // ViewModelProvider(this) 构造方法
 // 注意，ViewModel 的实例化用了 defaultFactory 实现，owner 其实就是 Activity，也即实现了 ViewModelStoreOwner 接口
 public constructor(

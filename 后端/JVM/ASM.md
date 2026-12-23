@@ -45,8 +45,6 @@ ASM 的架构比较清晰。
 1. 在复杂的业务架构中组装事件生产者、过滤器和消费者组件。
 2. 然后启动事件生产者运行生成或转换过程。
 
-
-
 基于对象的API架构有所不同：可以组合在对象树上操作的类生成器或转换器组件，它们之间的链接代表了转换的顺序。
 
 虽然大多数典型的ASM应用程序中的大多数组件架构都很简单，但是我们可以想象一种像下面这样的复杂架构，箭头表示类解析器，写入器或转换器之间基于事件的或基于对象的通信，链路中的任何位置都可能做事件和对象表示之间的转换：
@@ -259,7 +257,7 @@ class SimpleClassLoader: ClassLoader() {
 
 然后我们可以直接反射调用：
 
-```
+```kotlin
 fun main(args: Array<String>) {
     val cl = SimpleClassLoader()
     // 这个就是对应的 .class 文件的字节数组
@@ -321,7 +319,7 @@ fun main(args: Array<String>) {
 
 我们实现一个简单的 ClassVisitor，他可以移除 innerClass、outerClass、以及一个方法：
 
-```java
+```kotlin
 package asm
 
 import org.objectweb.asm.ClassVisitor
@@ -418,7 +416,7 @@ fun main(args: Array<String>) {
 
 但是需要注意的是，返回的 class 文件中，虽然没有了这个方法，但是还保留了其在 kotlin 的 metadata 中的标记，使得我们虽然可以通过反射找到这个方法，但是调用直接报错:
 
-```
+```text
 // class version 52.0 (52)
 // access flags 0x31
 public final class from/SimpleClass {
@@ -817,8 +815,6 @@ fun main(args: Array<String>) {
     println(retunType)
 }
 ```
-
-
 
 # 参考文档
 

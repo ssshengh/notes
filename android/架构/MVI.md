@@ -5,8 +5,6 @@ tags:
   - "[[android/架构/MvRx]]"
 ---
 
-
-
 # MVI
 
 MVI（Model-View-Intent）是GUI（图形用户界面）编程中的一种架构模式，它起源于函数式编程领域，旨在提供一种更加声明式的方式来构建用户界面和处理用户交互。MVI模式主要在前端和移动应用开发中受到欢迎，比如在使用React或者iOS/Android开发中。

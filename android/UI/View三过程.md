@@ -63,13 +63,13 @@ private fun showView() {
 
 application 是当前 app 的实例，本身是一个 context。而 WindowManager 是一个接口：
 
-```kotlin
+```java
 public interface WindowManager extends ViewManager
 ```
 
 继承了ViewManager，ViewManager也是个接口:
 
-```kotlin
+```java
 /** Interface to let you add and remove child views to an Activity. To get an instance
   * of this class, call {@link android.content.Context#getSystemService(java.lang.String) Context.getSystemService()}.
   */
@@ -96,7 +96,7 @@ public interface ViewManager
 
 WindowManager是个接口，那么必然有实现它的类，在getSystemService(Context.WINDOW_SERVICE)里有所体现：
 
-```kotlin
+```java
 ContextImpl.java
     @Override
     public Object getSystemService(String name) {
@@ -121,7 +121,7 @@ SystemServiceRegistry.java
 
 可以看到 windowManager 是由 WindowManagerImpl 实现的：
 
-```kotlin
+```java
 public final class WindowManagerImpl implements WindowManager {
     //WindowManagerImpl 代理类 WindowManagerGlobal单例
     private final WindowManagerGlobal mGlobal = WindowManagerGlobal.getInstance();
@@ -175,7 +175,7 @@ WindowManager.LayoutParams 继承自ViewGroup.LayoutParams，来看看一些我�
 
 添加 View 的源码在：
 
-```kotlin
+```java
 WindowManagerGlobal.java
     public void addView(View view, ViewGroup.LayoutParams params,
                         Display display, Window parentWindow) {
@@ -213,7 +213,7 @@ WindowManagerGlobal.java
 
 可以看到`WindowManagerGlobal`创建了一个`ViewRootImpl`，而其中有着多个`ViewRootImpl`组成的数组，而特定的`ViewRootImpl`才是最终执行添加 View 的:
 
-```kotlin
+```java
 ViewRootImpl.java
     public void setView(View view, WindowManager.LayoutParams attrs, View panelParentView) {
         synchronized (this) {
@@ -261,7 +261,7 @@ ViewRootImpl.java
 
 使用Binder方式，ViewRootImpl与WindowManagerService建立Session进行通信，我们可以通过 mWindowSession.addToDisplay 简单来看看后续调用：
 
-```kotlin
+```java
 Session.java
     public int addToDisplay(IWindow window, int seq, WindowManager.LayoutParams attrs,
             int viewVisibility, int displayId, Rect outFrame, Rect outContentInsets,
@@ -292,7 +292,7 @@ Activity 本质上也是通过 WindowManager 来添加的，此时我们在其�
 
 如上图所示，Window2 是在Window1之上，层级比Window1高，决定Window2 key/touch事件是否分发给Window1取决于WindowManager.LayoutParams flag 参数，flag默认为0。结合上图来看看一些常用的值及其作用，Window2 可以使用如下参数进行调整：
 
-```
+```java
     public static final int FLAG_NOT_TOUCHABLE      = 0x00000010;
     public static final int FLAG_NOT_FOCUSABLE      = 0x00000008;
     public static final int FLAG_NOT_TOUCH_MODAL    = 0x00000020;
@@ -322,8 +322,6 @@ flag 默认为0，不对flag设置时，Window2默认接受所有的touch/key �
 
 > 与键盘相关。当FLAG_NOT_FOCUSABLE没有设置且FLAG_ALT_FOCUSABLE_IM设置时，表示无需与键盘交互。当FLAG_NOT_FOCUSABLE/FLAG_ALT_FOCUSABLE_IM同时设置时，表示需要与输入法交互。FLAG_ALT_FOCUSABLE_IM单独设置时不影响touch/key 事件。
 
-
-
 ### View 如何与 Window 关联起来的
 
 通过前面的分析，并没有发现View和Window的直接关联，那么View的内容怎么显示在Window上的呢？
@@ -332,7 +330,7 @@ flag 默认为0，不对flag设置时，Window2默认接受所有的touch/key �
 
 平时我们都是重写View onDraw(Canvas canvas)，通过Canvas绘制我们想要的效果，来看看Canvas是怎么来的。**对于软件绘制**：
 
-```kotlin
+```java
 ViewRootImpl.java
   public final Surface mSurface = new Surface();
   final Canvas canvas = mSurface.lockCanvas(dirty);
@@ -340,7 +338,7 @@ ViewRootImpl.java
 
 可以看到Canvas是从Surface获取的，那自然想到Surface和Window是否有关系呢？
 
-```kotlin
+```java
 ViewRootImpl.java
     private int relayoutWindow(WindowManager.LayoutParams params, int viewVisibility,
                                boolean insetsPending) throws RemoteException {
@@ -369,7 +367,7 @@ ViewRootImpl.java
 
 **而对于硬件加速来说**，每个View都有RenderNode,绘制该View的Canvas通过beginRecording获取，Canvas绘制的操作封装在DisplayList:
 
-```kotlin
+```java
 RenderNode.java
     public @NonNull RecordingCanvas beginRecording(int width, int height) {
         if (mCurrentRecordingCanvas != null) {
@@ -384,14 +382,14 @@ RenderNode.java
 
 然后在在ViewRootImpl->performTraversals中：
 
-```kotlin
+```java
 hwInitialized = mAttachInfo.mThreadedRenderer.initialize(
                     mSurface);
 ```
 
 建立ThreadedRenderer和Surface关联，而ThreadedRenderer里持有：
 
-```kotlin
+```java
 protected RenderNode mRootNode;
 ```
 
@@ -444,7 +442,7 @@ Window内容是通过Surface展示，而SurfaceFlinger将多个Surface合成显�
 
 因此可以这么来表示：
 
-```kotlin
+```text
 R.id.layout 的measure被执行
 R.id.layout 的onMeasure被执行
     R.id.layout1 的measure被执行
@@ -480,7 +478,7 @@ onMeasure调用child.measure一般如下：
 
 子View得到宽高的MeasureSpec后，会根据自己的特性进行计算，默认的计算方式如下：
 
-```kotlin
+```java
 protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
     setMeasuredDimension(getDefaultSize(getSuggestedMinimumWidth(), widthMeasureSpec),
             getDefaultSize(getSuggestedMinimumHeight(), heightMeasureSpec));
@@ -515,7 +513,7 @@ ViewRootImpl#performLayout执行流程：
 
 对于上面的布局，其 layout 过程如下：
 
-```
+```text
 R.id.layout 的layout被执行
 R.id.layout 的setFrame被执行
 R.id.layout 的sizeChange被执行
@@ -550,7 +548,7 @@ ViewRootImpl#performDraw执行流程：
 
 performDraw到view的draw还需要判断PFLAG_INVALIDATE。基于上面的布局，draw中重要的方法调用如下：
 
-```
+```text
 R.id.layout 的draw被执行
 R.id.layout 的drawBackground被执行
 R.id.layout 的onDraw被执行
@@ -674,7 +672,7 @@ final boolean needsLayout = specChanged && (sAlwaysRemeasureExactly || !isSpecEx
 
 invalidate相对于requestLayout会比较复杂，调用某个View的invalidate()，内部调用invalidateInternal来修改标记，然后调用 parent的invalidateChild(this, damage);
 
-```kotlin
+```java
 void invalidateInternal(int l, int t, int r, int b, boolean invalidateCache,
             boolean fullInvalidate) {
     ……
@@ -742,7 +740,7 @@ ViewGroup的invalidateChildInParent方法主要是计算了dirty，移除了PFLA
 
 ViewRootImpl的invalidateChildInParent内部调用了invalidateRectOnScreen，之后调用scheduleTraversals，进而 performDraw->draw，mDirty非空就会调mAttachInfo.mThreadedRenderer.draw(mView, mAttachInfo, this);最终调到mThreadedRenderer的updateViewTreeDisplayList
 
-```kotlin
+```java
 private void updateViewTreeDisplayList(View view) {
     //添加了 View.PFLAG_DRAWN;
     view.mPrivateFlags |= View.PFLAG_DRAWN;
@@ -811,7 +809,7 @@ requestLayout会调到scheduleTraversals，scheduleTraversals使用了标记字�
 
 例如一个 tagLayout 的例子：
 
-```
+```kotlin
 package com.example.littletest
 
 import android.content.Context

@@ -4,7 +4,7 @@ tags:
 aliases:
   - RTC 基础
 相关笔记:
-  - "[[RTC/Quci 协议|QUIC 协议]]"
+  - "[[RTC/Quic 协议|QUIC 协议]]"
 ---
 
 # 基本介绍
@@ -142,8 +142,8 @@ NAPT维护了一张表，存放了“内网IP+端口”和“外网IP+端口”�
 如果两个不同局域网内的客户端（C1，C2）要建立P2P连接，则需要实现NAT穿透，通常的流程如下：
 
 1. 首先对C1和C2进行[NAT](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#facjwD)**[类型检测](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#facjwD)**，具体方法后续介绍。
-2. 如果C1和C2都在锥形NAT内，则C1和C2分别通过**[STUN](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#rkeQPK)**[服务器](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#rkeQPK)获取自己的出口IP和端口，通过SDP Offer/Answer完成信息交换，从而实现NAT穿透。
-3. 如果C1或C2有一个在对称NAT内，则STUN的方式不能实现NAT穿透，需要**[TURN](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#gjMgZZ)**服务器作为转发服务器（Relay Server），A和B分别和TURN服务器建立UDP/TCP连接，TURN服务器负责转发媒体数据。
+2. 如果C1和C2都在锥形NAT内，则C1和C2分别通过[**STUN**](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#rkeQPK)[服务器](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#rkeQPK)获取自己的出口IP和端口，通过SDP Offer/Answer完成信息交换，从而实现NAT穿透。
+3. 如果C1或C2有一个在对称NAT内，则STUN的方式不能实现NAT穿透，需要[**TURN**](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#gjMgZZ)服务器作为转发服务器（Relay Server），A和B分别和TURN服务器建立UDP/TCP连接，TURN服务器负责转发媒体数据。
 
 ![img](./assets/rtc-20231115193002370.png)
 
@@ -198,7 +198,7 @@ STUN协议是基于UDP的应用层协议，STUN报文的格式如下：
 
 # SDP
 
-SDP（会话描述协议，Session Description Protocol）是一种应用多媒体通话的文本协议，SDP的格式是由多个<type>=<value>组成，SDP协议定义了一些内置的type，比如v=（protocol version）、m=（media description）、a=（attribute）等，从这里也看出SDP协议扩展性很强，可以自定义type和value。
+SDP（会话描述协议，Session Description Protocol）是一种应用多媒体通话的文本协议，SDP的格式是由多个`<type>=<value>`组成，SDP协议定义了一些内置的type，比如v=（protocol version）、m=（media description）、a=（attribute）等，从这里也看出SDP协议扩展性很强，可以自定义type和value。
 
 SDP协议包含了几个部分：
 
@@ -207,7 +207,7 @@ SDP协议包含了几个部分：
 
 Session Level举例：
 
-```C%2B%2B
+```text
 v=0
 
 o=- 680121471469462884 2 IN IP4 127.0.0.1
@@ -223,7 +223,7 @@ a=msid-semantic: WMS GUKF430Khp9jEQiPrdYe0LbTAALiNAKAIfl2 //WMS表示WebRTC Medi
 
 Media Level的Audio类型举例：
 
-```c++
+```text
 m=audio 54278 UDP/RTP/SAVPF 111 103 104 0 8 106 105 13 126 //UDP/RTP/SAVPF表示UDP传输RTP；后面的编号表示payload type list，这些数字后面都会有表示
 
 c=IN IP4 180.6.6.6
@@ -319,7 +319,7 @@ a=ssrc:189858836 label:ea392930-e126-4573-bea3-bfba519b4d59
 
 Media Level的Video类型举例：
 
-```c++
+```text
 Video Lines
 
 m=video 54278 RTP/SAVPF 100 116 117
@@ -468,8 +468,6 @@ Lark视频会议中，客户端的SDP Offer中是不会带本机的candidate的�
 - In Progress：检查开始了，但是还没结束。
 - Succeeded：检查成功。
 - Failed：检查失败。
-
-
 
 ICE的整体状态：
 

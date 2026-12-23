@@ -40,7 +40,7 @@ Future 本身极为好懂，但是`Pin`的历史包袱就比较大了。`Pin`这
 
 自引用结构体（Self-Referential Structs）是一个这个样的结构体，它内部某个成员是对另外一个成员的引用：
 
-```Rust
+```rust
 struct Test<'a> {
     a: String,
     b: &'a String,
@@ -124,9 +124,9 @@ pub fn swap<T>(x: &mut T, y: &mut T) {
 
 而实际上，异步代码块(函数)本身会含有一个对自己的引用，这也是为什么自引用问题在异步中如此重要的原因。但其实解决他的方法也十分简单，其实就是依靠类型系统(这也是为什么老外对于 Rust 的类型系统极为自豪的原因，他们很喜欢说"with type system")，如果一个类型的子类是 Unpin 的，那么其父类就是 Unpin 的，而 Unpin 的数据只需要禁止其可变指针的直接使用即可。
 
-> 我们找到了问题的根源在哪，**Pin**就是从根源上解决这个问题的。现在我们很清晰了，似乎是不是可以用一句话概括：**Pin****就是一个不会让你在Safe Rust暴露可变借用** **&mut** **的智能指针?**
+> 我们找到了问题的根源在哪，**Pin**就是从根源上解决这个问题的。现在我们很清晰了，似乎是不是可以用一句话概括：**Pin就是一个不会让你在Safe Rust暴露可变借用 &mut 的智能指针?**
 >
-> 答案是：不全正确。这就是**Pin**概念起初让大家一脸懵逼的地方。下面让**Pin**自己来解答大家的疑惑，**Pin**说：“你们不是想让我保证被我包裹的指针P<T>永远钉住不让move吗？我可以答应，但我有一个原则。那就是我永远不能钉住持有通行证的朋友，这张通行证就是**Unpin**。如果没有这张通行证，请放心，我会把你钉得死死的！”
+> 答案是：不全正确。这就是**Pin**概念起初让大家一脸懵逼的地方。下面让**Pin**自己来解答大家的疑惑，**Pin**说：“你们不是想让我保证被我包裹的指针`P<T>`永远钉住不让move吗？我可以答应，但我有一个原则。那就是我永远不能钉住持有通行证的朋友，这张通行证就是**Unpin**。如果没有这张通行证，请放心，我会把你钉得死死的！”
 
 实际上就是对于一个 Pin 的类型：
 
@@ -171,7 +171,7 @@ impl<T: ?Sized> Unpin for *mut T {}
 
 如果要标记一个类型是`!Unpin`的，则需要使用到了幽灵类型(不占任何内存，仅仅标记父 struct act like T in it)：
 
-```Rust
+```rust
 #[stable(feature = "pin", since = "1.33.0")]
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Hash)]
 pub struct PhantomPinned;
@@ -204,8 +204,6 @@ Rust中的原生线程(`std::thread`)是OS线程，每一个原生线程，都�
 每定义一个`Future`(例如一个async语句块就是一个Future)，就定义了一个静止的尚未执行的task，当它在runtime中开始运行的时候，它就是真正的task，一个真正的异步任务。
 
 要注意，在tokio runtime中执行的并不都是异步任务，绑定在runtime中的可能是同步任务(例如一个数值计算就是一个同步任务，只是速度非常快，可忽略不计)，可能会长时间计算，可能会阻塞整个线程。tokio严格区分异步任务和同步任务，只有异步任务才算是tokio task。tokio推荐的做法是将同步任务放入blocking thread中运行。从官方手册将task描述为绿色线程也能理解，`tokio::task`只能是完全受tokio调度管理的异步任务，而不是脱离tokio调度控制的同步任务。
-
-
 
 `tokio::task`模块本身提供了几个函数：
 
@@ -364,15 +362,13 @@ async fn some_operation(i: u64) {
 
 要仅终止单个任务，可以使用`JoinHandle::abort`方法，该方法将**尽快**终止任务。请注意，此方法仅在Tokio 1.x和0.3.x中可用:
 
-```
+```rust
 let task = tokio::spawn(start());
 
 ...
 
 task.abort();
 ```
-
-
 
 ## 如何解决的 Cancel 的问题
 

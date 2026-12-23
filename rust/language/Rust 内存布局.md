@@ -12,7 +12,7 @@ tags:
 
 要理解 Rust 内存布局需要关注两个关键库中的函数和结构体：
 
-```Rust
+```rust
 std::mem::size_of<T>();
 std::alloc::Layout;
 ```
@@ -102,7 +102,7 @@ assert_eq!(2, std::mem::align_of::<FieldStructOptimized>())
   - `u128`与`i128`的`size = alignment * 4`（即，`N = 4`）。
   - 其它基本数据类型依旧`size = alignment`（即，倍数`N = 1`）。
 
-```
+```text
 size_of::<Type>()
 
 ()								0
@@ -239,13 +239,13 @@ assert_eq!(size_of::<Box<dyn Any>>(), size_of::<(*const (), DynMetadata<dyn Any>
 
 Rust 中 `str` 本质上就是满足`UTF-8`编码规范的增强版`[u8]`切片，其存储宽度`size`是全部元素存储宽度之和
 
-```
+```rust
 array.size = std::mem::size_of::<T>() * array.len();
 ```
 
 对齐位数`alignment`与单个元素的对齐位数一致。
 
-```
+```rust
 array.alignment = std::mem::align_of::<T>();
 ```
 
@@ -275,7 +275,7 @@ array.alignment = std::mem::align_of::<T>();
 
 3. 数字类型内存布局 —— 调整对齐大小
 
-   ```
+   ```rust
    #[repr(u8 / u16 / u32 / u64 / u128 / usize / i8 / i16 / i32 / i64 / i128 / isize)]
    ```
 
@@ -284,7 +284,7 @@ array.alignment = std::mem::align_of::<T>();
 
 4. 透明内存布局 —— **外部来看 struct 的内存布局直接等价于内部的内存布局**，外部是个空壳，可以理解为 struct 这一层编译后会被干掉。
 
-   ```
+   ```rust
    #[repr(transparent)]
    ```
 
@@ -334,7 +334,7 @@ Rust 中的`enum`类似与 Kotlin 的，可以存储值，因此可以分为两�
 
 C 风格枚举中，唯一有效数据就是记录了哪个枚举项被选中的分辨因子(discriminant)或者说其 filed，枚举类的内存布局就是枚举类中【整数类型】元素的内存布局。即，
 
-```
+```rust
 Enum.alignment = discriminant.alignment; // 对齐位数
 Enum.size = discriminant.size;           // 存储宽度
 ```
@@ -626,8 +626,6 @@ union ExampleUnion {
 
 assert_eq!(2, mem::size_of::<ExampleUnion>());
 ```
-
-
 
 # 参考文章
 

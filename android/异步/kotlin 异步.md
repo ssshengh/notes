@@ -330,7 +330,7 @@ Job 可以按照父子的树层次结构进行排列，其实就是典型的 Tas
 
 在概念上，Job 的执行不会输出一个返回值。(Deferred接口是用于产生结果的 Job)。
 
-```
+```text
                                           wait children
     +-----+ start  +--------+ complete   +-------------+  finish  +-----------+
     | New | -----> | Active | ---------> | Completing  | -------> | Completed |
@@ -503,10 +503,6 @@ After yield, current thread: Thread[DefaultDispatcher-worker-2 @coroutine#2,5,ma
 Post-main, current thread: Thread[main @coroutine#1,5,main], thread local value: 'main'
 ```
 
-
-
-
-
 ## 不同 task 之间的顺序
 
 ### kotlin 的策略
@@ -540,7 +536,7 @@ fun main() = runBlocking<Unit> {
 
 但是需要注意的是，此时是通过阻塞 Executor 完成的保序，本身不提供并发特性，上面代码打印出来的会是：
 
-```
+```text
 The answer is 42
 Completed in 2017 ms
 ```

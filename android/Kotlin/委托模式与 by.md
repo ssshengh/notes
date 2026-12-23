@@ -176,8 +176,6 @@ operator fun setValue(people: People, property: KProperty<*>, phone: Phone) {
 
 这也符合预期，实际上就是 this 不可变。
 
-
-
 这里回答了关键的问题，也即为什么 by 的实现不是完全仿照 Java 的，按照接口的形式，多个实现类完成？
 
 实际上是，by 后面的类，它本身就是代理中转，我们可以理解为中间人，具体的“雇佣兵”由他来选择(来自赛博朋克2077)，或者他自己上，这一点在 Kotlin 书中有介绍：
@@ -339,7 +337,7 @@ private class SynchronizedLazyImpl<out T>(initializer: () -> T, lock: Any? = nul
 
 上面的实现就是一个双重校验锁实现的单例。可以看到`SynchronizedLazyImpl`中没有实现 set/get 重载方法，我们找下实际上是个拓展方法：
 
-```
+```kotlin
 @kotlin.internal.InlineOnly
 public inline operator fun <T> Lazy<T>.getValue(thisRef: Any?, property: KProperty<*>): T = value
 ```

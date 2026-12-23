@@ -28,7 +28,7 @@ Channel 就是传输数据的管道，典型的生产者消费者模型，它可
 
 ### Channel的构造方法：
 
-```Kotlin
+```kotlin
 public fun <E> Channel(
     capacity: Int = RENDEZVOUS,
     onBufferOverflow: BufferOverflow = BufferOverflow.SUSPEND,
@@ -44,7 +44,7 @@ public fun <E> Channel(
 | ----------------------- | ------------------------------------------------------------ |
 | **UNLIMITED**           | **无限容量**                                                 |
 | **CONFLATED**           | **容量为 1，新的数据会替代旧的数据**                         |
-| **BUFFERED**            | **默认情况下是 64，具体容量由** **VM** **参数决定 "kotlinx.coroutines.channels.defaultBuffer"** |
+| **BUFFERED**            | **默认情况下是 64，具体容量由 VM 参数决定 "kotlinx.coroutines.channels.defaultBuffer"** |
 
 #### onBufferOverflow：背压策略
 
@@ -59,7 +59,7 @@ public fun <E> Channel(
 
 示例：
 
-```Kotlin
+```kotlin
 runBlocking {
     val channel = Channel<Int>(
     capacity = 3, 
@@ -107,7 +107,7 @@ custom1 Receive: 10
 
 Flow的数据模型除了 **发送方（上游**）和 **接收方（下游）**，数据中间是可以经过多次的中转处理。
 
-```Kotlin
+```kotlin
 // 代码段1
 
 fun main() = runBlocking {
@@ -151,7 +151,7 @@ fun main() = runBlocking {
 | `onStart`            | 在Flow启动的时候回调                                         |
 | `onCompletion`       | 在Flow数据流执行完毕的时候回调Flow正常执行完毕Flow执行出现异常Flow被取消 |
 
-```Kotlin
+```kotlin
 runBlocking {
     launch {
         flow {
@@ -205,7 +205,7 @@ onCompletion second: java.lang.IllegalStateException
 
 catch 的作用域，**仅限于 catch 的上游**。换句话说，发生在 catch 上游的异常，才会被捕获，发生在 catch 下游的异常，则不会被捕获。
 
-```Kotlin
+```kotlin
 runBlocking {
             flow<Int> {
                 emit(1)
@@ -242,7 +242,7 @@ java.lang.NullPointerException: 不应该大于2
 
 **在Flow中不推荐用withContent**
 
-```Kotlin
+```kotlin
 flow {
     withContext(Dispatchers.IO){  //error
         emit(2)
@@ -257,7 +257,7 @@ flow {
 
 flowOn 操作符也是和它的位置强相关的。它的作用域跟前面的 catch 类似：flowOn 仅限于它的上游
 
-```Kotlin
+```kotlin
 fun main() = runBlocking {
    flow {
         emit("Context")
@@ -287,7 +287,7 @@ fun main() = runBlocking {
 
 改变除了 flowOn 以外所有代码的 Context,
 
-```Kotlin
+```kotlin
 val scope = CoroutineScope(mySingleDispatcher)
 flow.flowOn(Dispatchers.IO)
     .filter {
@@ -309,7 +309,7 @@ flow{}运行在DefaultDispatcher
 
 LaunchIn的源码
 
-```Kotlin
+```kotlin
 public fun <T> Flow<T>.launchIn(scope: CoroutineScope): Job = scope.launch {
     collect() // tail-call
 }
@@ -325,7 +325,7 @@ public fun <T> Flow<T>.launchIn(scope: CoroutineScope): Job = scope.launch {
 
 #### 终止操作符
 
-**由于 Flow 的消费端一定需要运行在****协程****当中，因此末端操作符都是挂起函数**。
+**由于 Flow 的消费端一定需要运行在协程当中，因此末端操作符都是挂起函数**。
 
 末端操作符，大体分为三种类：
 
@@ -333,7 +333,7 @@ public fun <T> Flow<T>.launchIn(scope: CoroutineScope): Job = scope.launch {
 2. 聚合操作，包括将 Flow 规约到单值的 `reduce`、`fold` 等操作，以及获得单个元素的操作包括 `single`、`singleOrNull`、`first` 等。
 3. 无操作 `collect() 和 launchIn()`等。
 
-**Flow是冷流 一个** **`Flow`** **创建出来之后，不消费则不生产，多次消费则多次生产，生产和消费总是相对应的**
+**Flow是冷流 一个 `Flow` 创建出来之后，不消费则不生产，多次消费则多次生产，生产和消费总是相对应的**
 
 #### **总结：**
 
@@ -343,7 +343,7 @@ public fun <T> Flow<T>.launchIn(scope: CoroutineScope): Job = scope.launch {
 
 - **ShareFlow**
 
-```Kotlin
+```kotlin
 public fun <T> MutableSharedFlow(
     replay: Int = 0,
     extraBufferCapacity: Int = 0,
@@ -355,13 +355,13 @@ public fun <T> MutableSharedFlow(
 
 | **参数**                | **说明**                                          | **默认值**                             |
 | ----------------------- | ------------------------------------------------- | -------------------------------------- |
-| **replay**              | 当新的订阅者`Collect`时，发送几个已经发送过的数据 | **0：** 默认新订阅者不会获取以前的数据 |
-| **extraBufferCapacity** | 出去replay外，ShareFlow还缓存多少个数据           | **0：**默认不缓存                      |
-| **onBufferOverflow**    | 缓冲区满了之后`Flow`如何处理                      | **SUSPEND：** 默认挂起                 |
+| **replay**              | 当新的订阅者`Collect`时，发送几个已经发送过的数据 | **0**：默认新订阅者不会获取以前的数据 |
+| **extraBufferCapacity** | 出去replay外，ShareFlow还缓存多少个数据           | **0**：默认不缓存                      |
+| **onBufferOverflow**    | 缓冲区满了之后`Flow`如何处理                      | **SUSPEND**：默认挂起                 |
 
 普通`flow`可使用`shareIn`扩展方法，转化成`SharedFlow`。
 
-```Kotlin
+```kotlin
 //ViewModel
 val sharedFlow=MutableSharedFlow<String>()
 
@@ -380,13 +380,13 @@ lifecycleScope.launch{
 
 - **StateFlow**
 
-```Kotlin
+```kotlin
 public fun <T> MutableStateFlow(value: T): MutableStateFlow<T> = StateFlowImpl(value ?: NULL)
 ```
 
 **`StateFlow`本质上是一个`replay`为1，并且没有缓冲区的`SharedFlow`**,因此第一次订阅时会先获得默认值
 
-```Kotlin
+```kotlin
     //ViewModel
     private val _uiState = MutableStateFlow(LatestNewsUiState.Success(emptyList()))
     // The UI collects from this StateFlow to get its state updates
@@ -421,7 +421,7 @@ public fun <T> MutableStateFlow(value: T): MutableStateFlow<T> = StateFlowImpl(v
 
 1. `LiveData`不支持背压，也就是在一段时间内**发送**数据的速度 > **接受**数据的速度，LiveData 无法正确的处理这些请求，有概率丢失中间数据。
 
-```Kotlin
+```kotlin
  protected void postValue(T value) {
     boolean postTask;
     synchronized (mDataLock) {

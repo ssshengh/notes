@@ -20,8 +20,6 @@ tags:
 
 为了让 Compose 能够感知到状态变化，状态的值需要包装到一个`State`对象里。Jetpack Compose 提供的`mutableStateOf()`函数就能帮我们完成这个包装操作。这个函数会返回一个`MutableState<T>`实例，Compose 会跟踪这个实例的变化，在值被修改时进行 UI 更新。 
 
-
-
 State 是 LiveData 的变体，但是 State 将职责边界框定在了 UI 这一侧，这个是比较重要的，因为 LiveData 大多数情况下正是因为介入了业务逻辑导致出现问题。
 
 一个典型的例子是：

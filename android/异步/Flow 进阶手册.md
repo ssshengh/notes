@@ -33,7 +33,7 @@ tags:
 * 每一个发送到 Channel 的值都保证只接收一次。
 * 如果有几个 receivers 同时订阅，发送的 value 将在 receivers 之间公平分配。（接收器的FIFO队列）。
 
-```
+```text
 对于公平性这点有个例子：
 The channel has 3 receivers, by order of subscription: 
 Receiver1, Receiver2, Receiver3.
@@ -232,7 +232,7 @@ flowA.combines(flowB) { fA, fB -> fA + fB } produces 3 (1+2) then 5 (3+2)
 3. 需要等待每个流都发出一个值时才能创建对。
 4. 元素只能是一对的一部分。没有一对的元素会丢失。
 
-```
+```text
 flowA emits: 1
 flowB emits: 2
 flowA emits: 3
@@ -607,8 +607,6 @@ fun MyScreen(viewModel = MyViewModel()) {
   } 
 }
 ```
-
-
 
 ## 对比图
 

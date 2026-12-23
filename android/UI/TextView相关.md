@@ -92,6 +92,3 @@ nameplate_name.apply {
     requestLayout()
 }
 ```
-
-
-

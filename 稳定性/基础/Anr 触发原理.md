@@ -52,23 +52,15 @@ Service启动ANR的超时时间和下面两个系统变量有关：
 
 通过生命周期函数的调用栈，可以加深对 service 启动流程的理解。
 
-
-
 **Application attach():**![img](./assets/android-stability-20240403161240949.png)
-
-
 
 **Application onCreat():**
 
 ![img](./assets/android-stability-20240403161212908.png)
 
-
-
 **Service onCreate():**
 
 ![img](./assets/android-stability-20240403161212780.png)
-
-
 
 **Service onStartCommand():**
 
@@ -117,13 +109,9 @@ Service启动ANR的超时时间和下面两个系统变量有关：
 
 **调用栈：**
 
-
-
 **onBind():**
 
 ![img](./assets/android-stability-20240403161212900.png)
-
-
 
 **onServiceConneted():**
 
@@ -174,13 +162,11 @@ bindService和startService的流程相似，只是启动过程第二阶段的onS
 
 ![img](./assets/android-stability-20240403161212969.png)
 
-
-
 通过以上流程分析，可以得出以下结论：
 
 1. 广播ANR超时只针对有序队列中的广播，因此，如果一个广播是通过sendBroadcast()接口发送并且其接收者都是通过动态注册的，那么这个广播就不可能导致ANR。应用应该尽可能使用动态注册广播监听而非静态注册。
 2. 广播ANR的超时时间是针对一个receiver而言的，也就是说每个receiver都必须在10s(前台队列)或60s(后台队列)内完成。（超时时间的定义：[BROADCAST_FG_TIMEOUT](https://cs.android.com/search?q=BROADCAST_FG_TIMEOUT&sq=&ss=android/platform/superproject)/[BROADCAST_BG_TIMEOUT](https://cs.android.com/search?q=BROADCAST_BG_TIMEOUT&ss=android/platform/superproject)）
-3. 一个reciver如果处理超时引发ANR并不影响下一个receiver的接收，不过系统有一个总的处理超时时间（2 * mConstants.TIMEOUT * numReceivers），即：ANR超时时间*该广播的接收者的个数*2。当广播的总处理时间超过该值后会强制结束该广播，后面的receiver就收不到该广播了。 
+3. 一个reciver如果处理超时引发ANR并不影响下一个receiver的接收，不过系统有一个总的处理超时时间（`2 * mConstants.TIMEOUT * numReceivers`），即：`ANR超时时间*该广播的接收者的个数*2`。当广播的总处理时间超过该值后会强制结束该广播，后面的receiver就收不到该广播了。
 4. 如果广播处理器在onReceive()中通过goAsync()方式将广播转到异步线程中处理，异步处理过程也需要在预定时间内完成并调用PendingResult.finish()回复系统，否则也会导致ANR。
 5. 如果通过goAsync()将广播转到某个service执行，则承载该service的应用的启动时间也算在广播超时时间里的，如果应用启动慢，容易触发ANR。比如google firebase 广播ANR就是这种情况。
 6. 从应用的角度看广播ANR的原因：

@@ -11,7 +11,7 @@ aliases:
 
 参考文档<https://www.cnblogs.com/w-y-f/p/4123056.html>中的内容。LinerLayout 中存在一个属性：
 
-```
+```xml
 android:layout_weight="1"
 ```
 
@@ -19,7 +19,7 @@ android:layout_weight="1"
 
 例如代码：
 
-```Xml
+```xml
 <？xml version="1.0" encoding="UTF-8"？>   
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"   
     android:layout_width="fill_parent"   
@@ -49,13 +49,13 @@ android:layout_weight="1"
 </LinearLayout> 
 ```
 
-三个文本框的都是 **layout_width=“wrap_content** **”**时，会得到以下效果:
+三个文本框的都是 **`layout_width=“wrap_content”`** 时，会得到以下效果:
 
 ![img](http://images.51cto.com/files/uploadimg/20121231/1505301.jpg)
 
 按照上面的理解，系统先给3个TextView分配他们的宽度值wrap_content（宽度足以包含他们的内容1,2,3即可），然后会把剩下来的屏幕空间按照1:2:3的比列分配给3个textview，所以就出现了上面的图像。
 
-而当**layout_width=**“**fill_parent**”时，如果分别给三个TextView设置他们的Layout_weight为1、2、2的话，就会出现下面的效果：
+而当 **`layout_width=“fill_parent”`** 时，如果分别给三个TextView设置他们的Layout_weight为1、2、2的话，就会出现下面的效果：
 
 ![img](http://images.51cto.com/files/uploadimg/20121231/1505302.jpg)
 

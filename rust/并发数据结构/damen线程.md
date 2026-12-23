@@ -55,7 +55,7 @@ impl App {
 
 在我们开始之前，需要先简单介绍一下 unwind safety 的概念。在 Rust 中，如果一个类型被标记了`UnwindSafe`则我们说他是 unwind safety 的：
 
-```ru
+```rust
 impl UnwindSafe for LoopServer {}
 ```
 
@@ -70,11 +70,9 @@ Rust 尽可能的避免了这两种情况的发生，因为当 Rust 中出现 pa
 
 上面提到了`catch_unwind`方法，他可以安全的处理 panic 问题，但其原理很简单————如果出现了 panic，进行 catch 保存状态，并使得当前的环境（闭包） 可以被重新使用，也即通过`catch_unwind`我们可以拿到 crash 瞬间的环境状态并进行恢复。
 
-
-
 总结，Rust 使得当一段代码（执行流）意外中断时(panic/.await之后不执行/?提早返回), 调用方可以及时观察到, 并且可以通过某种方式恢复。 例如:
 
-1. Mutex<T>对于panic是abort safe的, 因为如果持有锁的线程panic了, 其他持有锁的线程可以观察到锁陷入到了poison的状态
+1. `Mutex<T>`对于panic是abort safe的, 因为如果持有锁的线程panic了, 其他持有锁的线程可以观察到锁陷入到了poison的状态
 2. &mut T一般不是abort safe的, foo(&mut T)如果panic被捕获了, T的所有者其实无法感知到T是否处于一个正确的状态。
 
 ## UnwindSafe 的 Worker 抽象设计
@@ -132,7 +130,7 @@ pub trait Worker: UnwindSafe {
 
 running 方法是一个死循环，也即 demean 线程执行任务的监听 loop，我们先看下实现方法再做解释：
 
-```Rust
+```rust
 pub async fn running<Worker, GetOff>(worker: Worker, stop: Stop)
 where
     Worker: Worker,
@@ -202,11 +200,9 @@ fn main() {
 
 可以看到`scopeguard::guard`保障了 IO 写入 panic 时的正确 flush。
 
-
-
 其次是其中 job 的处理方式：
 
-```Rust
+```rust
 let job = async {
     loop {
         // catch_unwind 保护的 worker 执行, 其本身返回一个 OK 意味着没有 panic, 而 Err 意味着 panic 了
@@ -224,8 +220,6 @@ let job = async {
 ```
 
 本质上是一个状态机`catch_unwind`通过返回一个 Result 指示了当前的情况，而`working`也返回了一个 Result 近一步区分了错误情况和正确情况，而 job 本身是一个异步函数，作为一个 task 可以被 tokio 充分的调用并节约资源，此时我们无需手动 yeild 线程。
-
-
 
 最后是使用`tokio::select!`来完成优雅的执行和退出：
 
@@ -251,8 +245,6 @@ select 宏确保其中**每一行**所代表的 Future 被并发执行，并且�
 
 也即，实际上在 Woker 的抽象中，Ok 这个返回值仅只有结束 demean 线程会触发，他的主要作用就是执行任务，然后出现问题时抛出 Err。
 
-
-
 最后，一般我们只需要阻塞的把 running 丢到一个线程中处理即可，可以直接spawn出去：
 
 ```rust
@@ -260,7 +252,8 @@ handle.spawn(running(your_worker, cancel))
 ```
 
 而对于线程资源敏感的工作, 可以开一个单独的线程, 并开一个单独的 tokio 的 runtime 来跑：
-```
+
+```rust
 thread::spawn(move || {
     let rt = Runtime::new().unwrap();
     rt.block_on(running(your_worker, cancel));

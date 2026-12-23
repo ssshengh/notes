@@ -116,8 +116,6 @@ pub fn is_completed(&self) -> bool {
 }
 ```
 
-
-
 # 使用例子
 
 1. 等待时间超时后 park 线程的例子
