@@ -2,7 +2,7 @@
 tags:
   - RTC
 相关笔记:
-  - "[[RTC/Quci 协议|QUIC 协议]]"
+  - "[[RTC/Quic 协议|QUIC 协议]]"
 ---
 
 # TLS 协议
