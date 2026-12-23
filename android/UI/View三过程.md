@@ -139,7 +139,7 @@ public final class WindowManagerImpl implements WindowManager {
 
 而实际上的 add、update、remove 如下，是 WindowManagerGlobal 实现的：
 
-![image-20230818111506836](/Users/bytedance/Library/Application Support/typora-user-images/image-20230818111506836.png)
+> 待补图 · 原文件 `image-20230818111506836.png`
 
 WindowManagerGlobal记录着该App内所有展示的Window一些相关信息
 
@@ -1016,4 +1016,4 @@ class TagLayout @JvmOverloads constructor(
 
 可以得到结果：
 
-![image-20230818171332670](/Users/bytedance/Library/Application Support/typora-user-images/image-20230818171332670.png)
+> 待补图 · 原文件 `image-20230818171332670.png`

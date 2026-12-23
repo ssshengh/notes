@@ -24,7 +24,7 @@
 
 我们在 resource 文件夹下创建对应的 bean 文件：
 
-<img src="./assets/image-20231003210643603.png" alt="image-20231003210643603" style="zoom:50%;" />
+![image-20231003210643603|207](./assets/image-20231003210643603.png)
 
 该文件里描述了我们需要的对象：
 

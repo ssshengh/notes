@@ -45,25 +45,25 @@ Service启动ANR的超时时间和下面两个系统变量有关：
 
 
 
-**Application attach():**![img](./assets/(null)-20240403161240949.(null))
+**Application attach():**![img](./assets/android-stability-20240403161240949.png)
 
 
 
 **Application onCreat():**
 
-![img](./assets/(null)-20240403161212908.(null))
+![img](./assets/android-stability-20240403161212908.png)
 
 
 
 **Service onCreate():**
 
-![img](./assets/(null)-20240403161212780.(null))
+![img](./assets/android-stability-20240403161212780.png)
 
 
 
 **Service onStartCommand():**
 
-![img](./assets/(null)-20240403161212822.(null))
+![img](./assets/android-stability-20240403161212822.png)
 
 **通过以上流程分析，可以得出以下结论**：
 
@@ -93,7 +93,7 @@ Service启动ANR的超时时间和下面两个系统变量有关：
 
 1. startForegrondService() 最终还是调用startService()，只是requireForeground参数为true。
 
-![img](./assets/(null)-20240403161212916.(null))
+![img](./assets/android-stability-20240403161212916.png)
 
 1. 从上述时序图可以看到，startForegrondService()的启动流程相比startService()，在应用处理完onCreate()返回到系统时，系统同时启动了两个定时器：第一个和上一小节的startService()一样用于检测onStartCommand()的耗时；第二个的目的是要求应用在10秒内必须调用startForeground()方法，如果应用在10s没有调用该方法，系统则出发ANR并stop该service。（超时时间的定义：**[SERVICE_START_FOREGROUND_TIMEOUT](https://cs.android.com/search?q=SERVICE_START_FOREGROUND_TIMEOUT&ss=android/platform/superproject)**）
 2. 上述的第二个超检测是Android8.0开始新引入的机制，Android8.0之后系统不允许后台应用启动后台service，但可以通过startForegrondService()启动前台service。应用一般在onStartCommand()中调用startForeground()方法，如果onStartCommand()中任务较多，可以先调下startForeground()避免10s超时ANR。
@@ -112,13 +112,13 @@ Service启动ANR的超时时间和下面两个系统变量有关：
 
 **onBind():**
 
-![img](./assets/(null)-20240403161212900.(null))
+![img](./assets/android-stability-20240403161212900.png)
 
 
 
 **onServiceConneted():**
 
-![img](./assets/(null)-20240403161212853.(null))
+![img](./assets/android-stability-20240403161212853.png)
 
 说明：
 
@@ -163,7 +163,7 @@ bindService和startService的流程相似，只是启动过程第二阶段的onS
 
 **onReceive():**
 
-![img](./assets/(null)-20240403161212969.(null))
+![img](./assets/android-stability-20240403161212969.png)
 
 
 

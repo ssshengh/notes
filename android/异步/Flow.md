@@ -47,7 +47,7 @@ public fun <E> Channel(
 
 #### onUndeliveredElement:  发送出去的 Channel 数据无法被接收方处理的时候，就可以通过 这个回调，来进行监听
 
-![img](./assets/(null))
+![img](./assets/flow-overview.png)
 
 示例：
 
@@ -329,7 +329,7 @@ public fun <T> Flow<T>.launchIn(scope: CoroutineScope): Job = scope.launch {
 
 #### **总结：**
 
-![img](./assets/(null)-20240227114928631.(null))
+![img](./assets/flow-20240227114928631.png)
 
 ## StateFlow和SharedFlow
 

@@ -61,7 +61,7 @@ ASM库在几个包中进行了组织，并分布在多个jar文件中：
 
 生成和转换编译类的ASM API基于ClassVisitor抽象类（参见下图）。
 
-<img src="./assets/image-20230920170333479.png" alt="image-20230920170333479" style="zoom:50%;" />
+![image-20230920170333479|582](./assets/image-20230920170333479.png)
 
 这个类中的每个方法对应于与其同名的类文件结构部分。简单的部分通过一个方法调用进行访问，这个方法的参数描述了它们的内容，并返回void。内容可以具有任意长度和复杂性的部分，通过一个返回辅助的对应 Visitor 类的初始方法调用进行访问。visitAnnotation，visitField和visitMethod 方法即为这样，它们分别返回一个AnnotationVisitor，一个FieldVisitor和一个MethodVisitor。
 

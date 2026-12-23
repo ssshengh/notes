@@ -138,8 +138,8 @@ Glide 主要分为几大部分：
 
 ### 图片加载三阶段
 
-![ILWLYfpng](./assets/d149cabebf394341991358669ee0ebb0~tplv-k3u1fbpfcp-zoom-in-crop-mark:1512:0:0:0.awebp)
+![ILWLYfpng](./assets/d149cabebf394341991358669ee0ebb0.webp)
 
 ### 缓存机制图
 
-![ILWdpepng](./assets/61e9d21ed2104feb856da2a233931bc5~tplv-k3u1fbpfcp-zoom-in-crop-mark:1512:0:0:0.awebp)
+![ILWdpepng](./assets/61e9d21ed2104feb856da2a233931bc5.webp)

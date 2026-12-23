@@ -54,7 +54,7 @@ TLS 协议实现的功能有三个主要组成部分：加密、认证和完整�
 
 OSI 就是计网中经典的七层模型，HTTP的端口号为80， HTTPS的端口号为443，两者均为应用层协议，在 OSI 七层模型的最上层：
 
-<img src="./assets/3be72580-d8e1-454c-81ad-e001d64a3c93.png" alt="七层模型" style="zoom:50%;" />
+![七层模型|366](./assets/3be72580-d8e1-454c-81ad-e001d64a3c93.png)
 
 
 
@@ -112,7 +112,7 @@ TLS 1.3还定义了一组经过测试的DH参数，无需与服务器协商参�
 
 DTLS 是基于 UDP 场景下数据包可能丢失或重新排序的现实情况下，为 UDP 定制和改进的 TLS 协议。
 
-![img](./assets/(null)-20240328174833074.(null))
+![img](./assets/rtc-20240328174833074.png)
 
 DTLS 协议由两层组成: Record 协议 和 Handshake 协议
 
@@ -123,7 +123,7 @@ DTLS 协议由两层组成: Record 协议 和 Handshake 协议
 
 与 TLS 的握手流程相比，DTLS的握手流程存在如下几点差异（左为TLS握手，右为DTLS握手）：
 
-<img src="./assets/(null)-1619312." alt="img" style="zoom:50%;" /><img src="./assets/(null)-20240328174833067.(null)" alt="img" style="zoom:50%;" />
+![347](./assets/rtc-1619312.png)![347](./assets/rtc-20240328174833067.png)
 
 1. HelloVerifyRequest 用于服务端对客户端实现二次校验；DTLS 的 RecordLayer 新增了 SequenceNumber 和 Epoch，以及 ClientHello 中新增了 Cookie，以及 Handshake 中新增了 Fragment 信息（防止超过 UDP 的 MTU），都是为了适应 UDP 的丢包以及容易被攻击做的改进；
 2. Certificate是交换的证书，由协商后的算法确定是否需要传输；
@@ -160,7 +160,7 @@ DTLS 主要被用在 WebRTC 协议中，以保证媒体传输的安全性。
 1. 客户端需要获取、并安装经过 CA 认证的 SSL/TLS 证书
 2. 服务端需要开启客户端身份验证选项
 
-![img](./assets/(null)-20240328174832992.(null))
+![img](./assets/rtc-20240328174832992.png)
 
 由于客户端安装证书的不方便性、成本高以及双因素身份验证的快速推行，客户端身份验证并没有得到广泛使用。
 
@@ -209,7 +209,7 @@ CloudFlare 通过相互认证的 TLS 机制来保证 CloudFlare 和 key server �
 
 在这里，我们以 RSA 为例，如下两图展示了在接入 Keyless 前后，TLS 握手过程的变化差异。
 
-![img](./assets/(null)-20240328174832981.(null))![img](./assets/(null)-20240328174833825.(null))
+![img](./assets/rtc-20240328174832981.png)![img](./assets/rtc-20240328174833825.png)
 
 ### RFC 协议标准
 
@@ -247,11 +247,11 @@ ip.addr == A && tcp.port == 443
 
 通过 Wireshark 抓包，以一个 TLS1.2 版本的 ClientHello 消息报文内容为例，我们可以看到其中包含了客户端支持的 TLS 版本、加密套件、以及用于连接的 SNI 等信息
 
-![img](./assets/(null)-20240328174833249.(null))
+![img](./assets/rtc-20240328174833249.png)
 
 同样的，以一个 TLS1.2 版本的建立连接为例，我们可以看到 Server 在返回 Server Hello 之后还返回了证书、Server Key Exchange 以及 Server Done 等信息
 
-![img](./assets/(null)-20240328174834248.(null))
+![img](./assets/rtc-20240328174834248.png)
 
 ## 应用与拓展场景
 

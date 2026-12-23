@@ -4,7 +4,7 @@ Kotlin 编译器以及 KCP 可以参考这篇文档：https://juejin.cn/post/715
 
 其主要流程为：
 
-![img](./assets/506e41b0b4ee4569be860a744feab80d~tplv-k3u1fbpfcp-zoom-in-crop-mark:1512:0:0:0.awebp)
+![img](./assets/506e41b0b4ee4569be860a744feab80d.webp)
 
 > Kotlin 编译器后端不仅仅支持 Java 字节码，还支持 JS 代码以及 LLVM 机器码
 

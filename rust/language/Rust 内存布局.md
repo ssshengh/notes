@@ -39,11 +39,11 @@ assert_eq!(2, std::mem::align_of::<FieldStruct>())
 
 可以看到上面的结果为，大小 6 字节，对齐两字节，padding 2 字节，他的内存布局如下(每一格是一字节)：
 
-<img src="./assets/image-20231012164824428.png" alt="image-20231012164824428" style="zoom:50%;" />
+![image-20231012164824428|296](./assets/image-20231012164824428.png)
 
 如果没有对齐的话，那么会出现这种读取情况，我们假设 CPU 一次读取 2 字节：
 
-<img src="./assets/image-20231012171519069.png" alt="image-20231012171519069" style="zoom:50%;" />
+![image-20231012171519069|465](./assets/image-20231012171519069.png)
 
 这使得需要两次读取才能够获取到数据`second`，**这也是为什么一般是以 struct 中最大 size 的字段作为对齐**。
 
@@ -60,7 +60,7 @@ assert_eq!(2, std::mem::align_of::<FieldStructOptimized>())
 
 可以从上面的图看到，有两个 padding 的位置被浪费了，因此，调整位置之后可以节约 2 字节，此时内存布局如下：
 
-<img src="./assets/image-20231012165205887.png" alt="image-20231012165205887" style="zoom:50%;" />
+![image-20231012165205887|291](./assets/image-20231012165205887.png)
 
 在过去 C 的时代，程序员需要类似上面的方法去调整字段的位置来节约内存，实际上在现在的 Rust 中，如果把`#[repr(C)]`去掉，LLVM 直接优化为了最新的结果：
 
@@ -78,7 +78,7 @@ assert_eq!(2, std::mem::align_of::<FieldStructOptimized>())
 
 对于内存的理解来说其实很简单，就是一堆从上往下排的小方格：
 
-<img src="./assets/image-20231012170010443.png" alt="image-20231012170010443" style="zoom:50%;" />
+![image-20231012170010443|330](./assets/image-20231012170010443.png)
 
 各个数据是不一样的长度，但是我们又不能一个字节一个字节的读，所以就东补补西放放，地主家余粮也不多嘛。
 

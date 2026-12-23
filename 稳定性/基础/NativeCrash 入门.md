@@ -148,7 +148,7 @@ Native崩溃信号相关的CPU异常和对应的异常处理函数如下：
 
 ![b0f34296-eb82-4496-8cd4-4b8a48e90ae0](./assets/b0f34296-eb82-4496-8cd4-4b8a48e90ae0.png)
 
-![0a522488-0d84-435c-a4d8-4f9a72803ffd (1)](./assets/0a522488-0d84-435c-a4d8-4f9a72803ffd (1).png)
+![0a522488-0d84-435c-a4d8-4f9a72803ffd (1)](./assets/0a522488-0d84-435c-a4d8-4f9a72803ffd%20%281%29.png)
 
 ![48d36b3d-b5bb-4578-8d53-d13bd1073150](./assets/48d36b3d-b5bb-4578-8d53-d13bd1073150.png)
 
@@ -168,11 +168,11 @@ CPU无法识别正在执行的指令时会触发Undefined Instruction异常，�
 
 CPU在访问内存数据时产生的Abort异常，寄存器DFSR(Data Fault Status Register)中记录当前异常相关信息。DFSR中的异常信息包含当前异常的异常号，根据这个异常号，可以从fsr_info表中找到对应的异常处理函数和相关signo和sigcode。
 
-![img](./assets/(null)-20240403102546513.(null))
+![img](./assets/android-stability-20240403102546513.png)
 
 最常见的是缺页异常(page translation fault)，是MMU把虚拟地址转换成物理地址时产生的：
 
-![img](./assets/(null)-20240403102546639.(null))
+![img](./assets/android-stability-20240403102546639.png)
 
 #### **缺页异常**
 
@@ -189,17 +189,17 @@ Linux虚拟内存采用延迟加载模式，内存访问分为映射和加载两
 
 do_page_fault()是缺页异常的处理函数：
 
-![img](./assets/(null)-20240403102546571.(null))
+![img](./assets/android-stability-20240403102546571.png)
 
 它会根据__do_page_fault()的返回值，确定是否要发送信号以及具体发送哪类信号。如果需要发送信号，就会调用__do_user_fault()函数将对应的信号发送给当前线程：
 
-![img](./assets/(null))
+![img](./assets/android-stability-overview.png)
 
 
 
 __do_page_fault()代码如下：
 
-![img](./assets/(null)-20240403102546629.(null))
+![img](./assets/android-stability-20240403102546629.png)
 
 用户态映射的每一段内存对应内核里的一个vma，这里先通过find_vma()查找匹配的vma。
 
@@ -227,11 +227,11 @@ CPU异常的处理函数是可以动态注册的方式修改fsr_info表中的异
 
 例如地址对齐类异常：
 
-![img](./assets/(null)-20240403102546615.(null))
+![img](./assets/android-stability-20240403102546615.png)
 
 当前访问的内存地址不满足指令的对齐要求时，就会触发do_DataAbort()，接着会执行do_alignment()
 
-![img](./assets/(null)-20240403102546721.(null))
+![img](./assets/android-stability-20240403102546721.png)
 
 出现这类异常，会给当前线程发送BUS_ADRALN类型的SIGBUS
 
@@ -243,7 +243,7 @@ CPU在预取指失败时时产生的Abort异常。寄存器IFSR(Instruction Faul
 
 ifsr_info的定义类似fsr_info：
 
-![img](./assets/(null)-20240403102546758.(null))
+![img](./assets/android-stability-20240403102546758.png)
 
 #### 缺页异常
 
@@ -253,15 +253,15 @@ ifsr_info的定义类似fsr_info：
 
 ARM的bkpt指令用于触发程序断点，当CPU读取指令时发现是bkpt指令，就会触发Prefetch Abort，它的异常号是2，默认处理函数是do_bad()，相关信号是SIGBUS。
 
-![img](./assets/(null)-20240403102546815.(null))
+![img](./assets/android-stability-20240403102546815.png)
 
 但内核初始化时会将异常处理函数hw_breakpoint_pending()、SIGTRAP和TRAP_HWBKPT(64位内核是TRAP_BRKPT)注册到ifsr_info数组中的FAULT_CODE_DEBUG(2)位置中。
 
-![img](./assets/(null)-20240403102546834.(null))
+![img](./assets/android-stability-20240403102546834.png)
 
 hw_breakpoint_pending()返回1，因此do_PrefetchAbort()会将SIGTRAP和对应sigcode发给当先线程：
 
-![img](./assets/(null)-20240403102546848.(null))
+![img](./assets/android-stability-20240403102546848.png)
 
 ### 小结
 
@@ -300,7 +300,7 @@ CPU异常及对应的信号：
 
 信号是异步通信机制，线程会以CPU异常、中断、系统调用等方式进入内核态，很多时候线程会在内核态进入睡眠，所以发送信号的流程需要唤醒目标线程。在被唤醒或者执行完内核任务后，在返回用户态前，线程会检查自己和进程共享信号队列，如果有待处理的信号就去处理信号。
 
-![img](./assets/(null)-20240403112441543.(null))
+![img](./assets/android-stability-20240403112441543.png)
 
 #### 用户态信号处理函数
 
@@ -310,7 +310,7 @@ CPU异常及对应的信号：
 
 用户态信号处理函数常用于收集异常相关的信息。比如安卓平台的Tombstone和NPTH的Native异常信息，因此可能会有多个模块需要注册信号处理函数。不过内核只会保存最后一个注册的信号处理函数，为了不影响前面注册的信号处理函数，后面注册的信号处理函数必须要保存前面注册的信号处理函数的信息。系统函数sigaction()不仅能注册新的信号处理函数，也能返回之前的信号处理函数。
 
-![img](./assets/(null)-20240403112441648.(null))
+![img](./assets/android-stability-20240403112441648.png)
 
 
 
@@ -334,7 +334,7 @@ Linux内核中每个信号都有默认的处理动作，最常见的是terminate
 
 各信号的Linux内核默认动作如下：
 
-![img](./assets/(null)-20240403112442087-2114682.(null))
+![img](./assets/android-stability-20240403112442087-2114682.png)
 
 ### 崩溃的调试信息
 
@@ -344,7 +344,7 @@ Linux内核中每个信号都有默认的处理动作，最常见的是terminate
 
 所以Android上的Native崩溃说是的下图中绿色标注的8种可调试信号相关的异常。
 
-![img](./assets/(null)-20240403144145359.(null))
+![img](./assets/android-stability-20240403144145359.png)
 
 #### Linux的调试信息
 
@@ -358,7 +358,7 @@ Linux下Coredump默认是关闭的，需要用Coredump需要开启一些调试�
 
 Coredump需要导出的信息太多，有安全隐私风险，手机在发行时会关闭该功能。Android为了调试Native崩溃，提供了Tombstone抓取机制。Tombstone文件大致和Coredump类似，只是打印了少量栈和寄存器附近的内存，如下图：
 
-![img](./assets/(null)-20240403112441951-2114681.(null))
+![img](./assets/android-stability-20240403112441951-2114681.png)
 
 主要有如下信息：
 
@@ -378,7 +378,7 @@ Coredump需要导出的信息太多，有安全隐私风险，手机在发行时
 
 上一章讲到Native崩溃相关的可调试信号有8种，在某APP上这8种可调试信号崩溃的分布如下：
 
-<img src="./assets/(null)-20240403144611490.(null)" alt="img" style="zoom:50%;" />
+![704](./assets/android-stability-20240403144611490.png)
 
 
 
@@ -390,7 +390,7 @@ Coredump需要导出的信息太多，有安全隐私风险，手机在发行时
 
 ### 1.1 异常流程
 
-![img](./assets/(null)-20240403144611518.(null))
+![img](./assets/android-stability-20240403144611518.png)
 
 如上面代码，当系统因内存不足无法分配buffer，代码就选择了调用LOG_ALWAYS_FATAL宏函数，这个宏展开后其实是LOG模块的一个接口__android_log_assert()
 
@@ -406,11 +406,11 @@ Coredump需要导出的信息太多，有安全隐私风险，手机在发行时
 
 下面看详细代码：
 
-![img](./assets/(null)-20240403144611361.(null))
+![img](./assets/android-stability-20240403144611361.png)
 
 其中__android_log_write(ANDROID_LOG_FATAL, tag, buf)负责完成上面的1和2
 
-![img](./assets/(null)-20240403144611463.(null))
+![img](./assets/android-stability-20240403144611463.png)
 
 其中：
 
@@ -424,7 +424,7 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 接下来看一下abort()的实现（Android 8.0）：
 
-![img](./assets/(null)-20240403144611474.(null))
+![img](./assets/android-stability-20240403144611474.png)
 
 这里先获取pid和tid，然后用tgkill()系统调用将SIGABRT信号发到当前线程的信号队列中。
 
@@ -443,7 +443,7 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 因此，在收到并处理SIGABRT信号时，线程的用户态调用栈就定格在tgkill()：
 
-![img](./assets/(null)-20240403144611508.(null))
+![img](./assets/android-stability-20240403144611508.png)
 
 
 
@@ -465,7 +465,7 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 我们可以通过进程map表(/proc/self/maps节点)查看用户态的地址空间分布：
 
-![img](./assets/(null)-20240403144611629.(null))
+![img](./assets/android-stability-20240403144611629.png)
 
 从上图中可以看到，除了最高地址的异常向量表外，用户态地址空间最多涨到了`0xb*******`。
 
@@ -473,7 +473,7 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 64位设备有所区别，因为64位设备中的内核是64位的，因此需要64位地址空间，因此32位地址空间的高1G的部分就可以划给用户态用了，因此64位设备下的APP拥有几乎4G的地址空间，如下图：
 
-![img](./assets/(null)-20240403145330105.(null))
+![img](./assets/android-stability-20240403145330105.png)
 
 
 
@@ -481,7 +481,7 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 我们可以通过获取崩溃时的虚拟内存大小，就知道是否有内存泄漏。内存大小可以通过解析map表计算，但线上更高效的方法是读取进程/proc/self/status节点，该节点中里面有VmPeak和VmSize字段。VmPeak表示进程虚拟内存大小的峰值，VmSize是当前虚拟内存大小。NPTH崩溃时抓取这个信息，因此Slardar上可以直接查看：
 
-![img](./assets/(null)-20240403144611809.(null))
+![img](./assets/android-stability-20240403144611809.png)
 
 由于可能会存在内存碎片，所以一般虚拟内存大小在2.8GB(32位)或者3.8GB(64位)左右时容易出现内存申请不到的情况。
 
@@ -499,7 +499,7 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 具体如下：
 
-![img](./assets/(null)-20240403144611797.(null))
+![img](./assets/android-stability-20240403144611797.png)
 
 可以在搜索框搜索这些关键字，就可以列出所有匹配到异常。
 
@@ -509,17 +509,17 @@ write_to_log()会将日志写入到系统日志中，这里就不继续展开了
 
 确定内存泄漏后我们可以通过分析maps查看详细的内存分布，一些平台提供了针对 maps 的排序、过滤、求和等功能，但因为内存段数实在太多（几千个），因此也提供了自动Maps归类功能：
 
-![img](./assets/(null)-20240403145707509.(null))
+![img](./assets/android-stability-20240403145707509.png)
 
 上图中可以明显能发现stack区域过大，都达到了1.63GB。一个线程栈的大小大致是1MB，因此可以推断当前进程中有1600+个线程。一般一个大的APP中的线程数量在200～300个左右，所以可以肯定的是线程泄漏了。这个时候就要去查看线程相关信息：
 
-![img](./assets/(null)-20240403144611787.(null))
+![img](./assets/android-stability-20240403144611787.png)
 
 可以看到线程数量是1612，随便下拉滚动条，很容易就发现是OkHttp Dispatch的线程。
 
 用线程名搜索确定有1493个OkHttp Dispatch的线程泄漏：
 
-![img](./assets/(null)-20240403144611896.(null))
+![img](./assets/android-stability-20240403144611896.png)
 
 
 
@@ -537,11 +537,11 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 当进程的文件句柄个数达到上限时，打开文件操作就会失败，如果正在打开的是关键的文件，那程序可额能就会选择abort，如：
 
-![img](./assets/(null)-20240403144612121.(null))
+![img](./assets/android-stability-20240403144612121.png)
 
 上面的Looper构造函数中，eventfd()返回的是用于唤醒线程的文件句柄。如果这个文件句柄获取失败，那Looper就跑不起来，因此程序只能选择abort。对应的崩溃信息如下：
 
-![img](./assets/(null)-20240403144612055.(null))
+![img](./assets/android-stability-20240403144612055.png)
 
 当文件句柄达到上限时，系统调用会失败，并且会返回Too many open files类型的错误。因此我们可以在abort message中看到这个关键字。
 
@@ -549,7 +549,7 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 既然是文件句柄泄漏，那我们只需要把所有文件句柄给列出来就行了，如下图：
 
-![img](./assets/(null)-20240403144612101.(null))
+![img](./assets/android-stability-20240403144612101.png)
 
 
 
@@ -557,7 +557,7 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 文件句柄列表可以详细的查看每个文件的路径，也支持关键字搜索。但1000多个文件句柄查起来还是比较麻烦，因此我们也开发了FD归类分析功能，直接看这个就可以了。
 
-![img](./assets/(null)-20240403144612138.(null))
+![img](./assets/android-stability-20240403144612138.png)
 
 从FD归类分析中很容易发现是apk文件打开过多。这种问题比较常见，很多业务会用扫描APK安装List，如果用户APK过多就容易产生这种异常。
 
@@ -565,7 +565,7 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 从文件句柄列表可以看到，在崩溃前打开的文件都是APK，因此崩溃时也很可能正在做打开APK的操作，这个操作很可能也会吐出错误日志，因此我们可以查看崩溃时间点附近的Logcat信息：
 
-![img](./assets/(null)-20240403144612301.(null))
+![img](./assets/android-stability-20240403144612301.png)
 
 从Logcat中可以看到，应该是usergrowth在循环遍历APK，找到对应代码修复即可。
 
@@ -584,7 +584,7 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 #### **Thread suspend timeout**
 
-![img](./assets/(null)-20240403144612100.(null))
+![img](./assets/android-stability-20240403144612100.png)
 
 虚拟机在做GC或者Trim Java堆的时候需要挂起所有的Java线程。当挂起操作在规定时间（30秒）内无法完成时，虚拟机就会采取这类abort措施。这种异常常见于5.0和6.0的art虚拟机上，因为这个版本的虚拟机的Suspend流程有个缺陷。具体问题和解决方案可参考[ART虚拟机Thread suspend timeout问题](https://bytedance.feishu.cn/docs/doccnYXgBMs6Jl2zsSx9KvDqWpg#sgaR7s)
 
@@ -594,11 +594,11 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 我们知道Java对象是通过对象之间的引用链来保证不被GC回收，而JNI层创建的Java对象因为没有被任何Java对象引用，因此一旦有GC就会被释放。为此虚拟机在JNI层创建Java对象的同时，会把该Java对象加入Local Reference Table中，这样就不会被GC释放了。如JNI创建一个String对象时：
 
-![img](./assets/(null)-20240403144612090.(null))
+![img](./assets/android-stability-20240403144612090.png)
 
 可见，在string对象创建同时，就被加入到了Local Reference Table。这个table是线程局部数据，且有512个的数量上限，每个线程独立维护着自己的Local Reference Table，一旦一个线程的Local Reference Table中的对象的数量超过了512个，那就会触发如下异常：
 
-![img](./assets/(null)-20240403144612331.(null))
+![img](./assets/android-stability-20240403144612331.png)
 
 那什么时候会把Local Reference Table中清除掉呢？
 
@@ -606,11 +606,11 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 1. 代码中显式地调用DeleteLocalRef清除引用
 
-![img](./assets/(null)-20240403144612277.(null))
+![img](./assets/android-stability-20240403144612277.png)
 
 1. JNI调用返回时虚拟机会清除当次JNI调用过程中产生的所有Local Reference。
 
-![img](./assets/(null)-20240403144612289.(null))
+![img](./assets/android-stability-20240403144612289.png)
 
 这个机制稍微有点复杂，这里就不展开讨论了。
 
@@ -628,11 +628,11 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 1. JNI代码中的循环体中创建Java对象，且未及时释放http://t.wtturl.cn/W5juY7/
 
-![img](./assets/(null)-20240403144612478-2126772.(null))
+![img](./assets/android-stability-20240403144612478-2126772.png)
 
 这个例子中，红框部分很显然是有个循环（decodeMap->decodeOneMap），再加上Logcat的信息：
 
-![img](./assets/(null)-20240403144612407.(null))
+![img](./assets/android-stability-20240403144612407.png)
 
 虚拟机打印的Local Reference Table中的最后10个引用，明显是有重复的，最后Summary的信息中显示所有的reference都是String类型的，因此极有可能512个都是和最后10个一样的重复性数据。
 
@@ -644,7 +644,7 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 1. 有多层递归JNI调用，每层有部分未释放的对象 http://t.wtturl.cn/W5MuPt/
 
-![img](./assets/(null)-20240403144612546.(null))
+![img](./assets/android-stability-20240403144612546.png)
 
 这个问题的Java调用栈有512行，一直重复着上面列出来的一串函数调用。只要中间有JNI调用，即使只有少量的reference未被释放，但重复的次数多了也很容易突破512个
 
@@ -668,7 +668,7 @@ Linux下皆是文件，文件在Linux操作系统中应用广泛，在Android上
 
 #### **java.lang.OutOfMemoryError**
 
-![img](./assets/(null)-20240403144612617.(null))
+![img](./assets/android-stability-20240403144612617.png)
 
 http://t.wtturl.cn/W5dnEC/
 
@@ -676,7 +676,7 @@ http://t.wtturl.cn/W5dnEC/
 
 这类异常其实是Java的OOM，出现OOM异常时系统或者NPTH会尝试去收集调用栈等异常信息。而收集异常信息本身也需要用到Java内存，会执行如上调用栈中的alloc流程，当alloc流程无法申请到内存，且发现自己本身就在OOM异常处理流程中时，就直接触发abort流程，如下图：
 
-![img](./assets/(null)-20240403144612478.(null))
+![img](./assets/android-stability-20240403144612478.png)
 
 Java的OOM问题需要通过hpof等信息去分析，用Native的信息是无法准确定位的，Java调用栈通常也抓不到，所以这类问题是没有分析的必要。当然遇到某些极端case，需要抓取Java调用栈时，可以用特殊版本的NPTH[Android Native系列：Native层获取Java异常调用栈的方法](https://bytedance.feishu.cn/docs/doccn1s3woQvmGpvbvIN9Qs9O6d) 。
 
@@ -690,7 +690,7 @@ Java的OOM问题需要通过hpof等信息去分析，用Native的信息是无法
 
 ![img](https://bytedance.feishu.cn/space/api/box/stream/download/asynccode/?code=ZjJkMGEyYWJkNDk0MTVmN2IwM2RmMDlmNzRkYjgwNDlfTGJaWFRPSmw4eE5iTkIwdTJ4dVNjdWw0RzFhMXQ4NWlfVG9rZW46Ym94Y243Vm9wcVlSRW1ZV0hGVlUwdTJWdWszXzE3MTIxMjY3Njc6MTcxMjEzMDM2N19WNA)
 
-![img](./assets/(null)-20240403144612579.(null))
+![img](./assets/android-stability-20240403144612579.png)
 
 C/C++程序中调用malloc，系统堆管理模块（dlmalloc、jemalloc）会根据申请的内存大小，在系统空闲堆内存中找到一个合适的空闲块，返回给调用者。在这个过程中如果发现堆的结构被破坏了，堆管理模块会主动报abort。当然free时也会做检查，所以经常能看到malloc和free时出现SIGABRT。野指针、越界、重复释放等常见问题都会引起堆破坏，
 
@@ -746,7 +746,7 @@ SIGSEGV类错误出现在CPU的虚拟地址转换物理地址的过程，分两�
 
 这类问题首先要确定当前执行的指令，这可以通过Tomstone文件获取。
 
-![img](./assets/(null)-20240403144612655.(null))
+![img](./assets/android-stability-20240403144612655.png)
 
 http://t.wtturl.cn/WQL93M/
 
@@ -754,19 +754,19 @@ http://t.wtturl.cn/WQL93M/
 
 上图中的PC寄存器指向的`0xf0c732e8`是指令的地址，Tombstone中记录有PC附近的指令：
 
-![img](./assets/(null)-20240403144612664.(null))
+![img](./assets/android-stability-20240403144612664.png)
 
 其中：
 
 `f0c732e8`是指令的地址，调用栈显示崩溃的函数是strlen，这个函数是在/system/lib/libc.so中定义的，因此指令地址当然也是指向了/system/lib/libc.so中的程序段(r-xp)。
 
-![img](./assets/(null)-20240403144612748.(null))
+![img](./assets/android-stability-20240403144612748.png)
 
 `c90c`是指令的机器码
 
 `ldmia    r1!, {r2, r3}`是机器吗`c90c`对应的汇编代码，其中ldmia指令，r1、r2、r3是寄存器。
 
-![img](./assets/(null)-20240403144612768.(null))
+![img](./assets/android-stability-20240403144612768.png)
 
 上面代码将寄存器r2、r3的值写入r1指向的地址中，同时增加r1的值。
 
@@ -774,7 +774,7 @@ http://t.wtturl.cn/WQL93M/
 
 回到tombstone头部位置，查看r1的值：
 
-![img](./assets/(null)-20240403144612765.(null))
+![img](./assets/android-stability-20240403144612765.png)
 
 r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原因就是r1的值异常。
 
@@ -782,7 +782,7 @@ r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原
 
 查看进程内存映射表(maps)，
 
-![img](./assets/(null)-20240403144612802.(null))
+![img](./assets/android-stability-20240403144612802.png)
 
 发现`0xe5f80000`是内存段`0xe5f0000-0xe5f80000`的结束位置，和它的下一个内存段`0xe5f83000-0xe5f84000`有0x3000大小的gap。也就是说`0xe5f80000-0xe5f83000`这段空间是未被映射的，因此CPU异常处理流程触发SEGV_MAPERR类的SIGSEGV信号。
 
@@ -803,7 +803,7 @@ r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原
 
 查看r0附近的内存，看是否是字符串：
 
-![img](./assets/(null)-20240403144612876.(null))
+![img](./assets/android-stability-20240403144612876.png)
 
 这个是功能会把寄存器附近的256个字节的内存值展示出来。最左边的是内存地址，中间的是内存值，最右边的是将中间的内存值格式化成字符串后的结果。由于当前r1值比r0值大512字节，这超出了展示范围，所以我们无法确定这个字符串后半部分的内容。
 
@@ -815,7 +815,7 @@ r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原
 
 从调用栈可知，strlen()是系统库libIVImageSR.so中的iv_gpgpu::GP_Manager::init()函数调用的。
 
-![img](./assets/(null)-20240403144612864.(null))
+![img](./assets/android-stability-20240403144612864.png)
 
 查找同版本AOSP代码没发现这个函数，那很可能是厂商特有的问题。
 
@@ -823,7 +823,7 @@ r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原
 
 查看机型分布：
 
-![img](./assets/(null)-20240403144612946.(null))
+![img](./assets/android-stability-20240403144612946.png)
 
 确定是魅族机型特有问题，需跟厂商沟通解决，后面就不再分析了。
 
@@ -831,11 +831,11 @@ r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原
 
 #### **空对象**
 
-![img](./assets/(null)-20240403144612970.(null))
+![img](./assets/android-stability-20240403144612970.png)
 
 跟前面案例一样，先看PC附近的指令：
 
-![img](./assets/(null)-20240403144612927.(null))
+![img](./assets/android-stability-20240403144612927.png)
 
 崩溃的指令是将r9寄存器的值写入sl寄存器为基地址，偏移8字节的内存中。因为这个时候的sl值是0，这里也就是当相当于写入x8这个内存地址，自然CPU报了SEGV_MAPERR异常。
 
@@ -849,9 +849,9 @@ r1的值正是`0x5f80000`，和fault addr的值是一致的。崩溃的直接原
 
 因为最上层的调用栈是APP自己的so，而且so对应的栈帧也已经Retrace了。这表示Slardar上已经有这个so的符号表，我们可以直接从Slardar下载so的符号表：
 
-![img](./assets/(null)-20240403144613048.(null))
+![img](./assets/android-stability-20240403144613048.png)
 
-![img](./assets/(null)-20240403144613023.(null))
+![img](./assets/android-stability-20240403144613023.png)
 
 这里顺便提一句，及时上传符号表能大大提升分析问题的效率，接入文档：[Android符号表自动上传](https://bytedance.feishu.cn/docs/doccnwZK5UEslHeObk7JztVJ2Gh#) 
 
@@ -885,11 +885,11 @@ objdump -D libxxx.so > out.txt
 
 从tombstone的调用栈我们看到，最高层栈帧的pc在so中的偏移是`76fb4`。
 
-![img](./assets/(null)-20240403144613087.(null))
+![img](./assets/android-stability-20240403144613087.png)
 
 从反汇编的文件中，查找这`76fb4`地址：
 
-![img](./assets/(null)-20240403144613154.(null))
+![img](./assets/android-stability-20240403144613154.png)
 
 可以看到反汇编文件中0x76fb4的指令和tombstone中的指令是一模一样的，而反汇编文件中可以看到当前这个函数的全部内容。
 
@@ -917,7 +917,7 @@ C/C++函数调用过程中，r0一般表示为
 
 当前函数显然是C++中的方法，但还不清楚是静态的还是非静态的。通常看源码可以确定，但没有源码的情况下我们也可以通过指令来推算：
 
-![img](./assets/(null)-20240403144613191.(null))
+![img](./assets/android-stability-20240403144613191.png)
 
 有两点可以证明当前方法是非静态的：
 
@@ -934,7 +934,7 @@ C/C++函数调用过程中，r0一般表示为
 
 再看看这个函数的r0值是怎么来的，这个得看它的上一级方法：
 
-![img](./assets/(null)-20240403144613225.(null))
+![img](./assets/android-stability-20240403144613225.png)
 
 第01层的PC是`75a90`，对应的方法是FS_AttrLoadModelFromBuff()。它也是函数入口把r0赋值给r4，又在`75a90`之前将r4赋给了r0。
 
@@ -946,7 +946,7 @@ C/C++函数调用过程中，r0一般表示为
 
 先看下`76d68`：
 
-![img](./assets/(null)-20240403144613241.(null))
+![img](./assets/android-stability-20240403144613241.png)
 
 原来是`76d68`中，将r0值改成r0偏移196字节的对象的值，之后再调用了`76d70`。
 
@@ -960,7 +960,7 @@ C/C++函数调用过程中，r0一般表示为
 
 所以完整调用关系应该是：
 
-![img](./assets/(null)-20240403144613281.(null))
+![img](./assets/android-stability-20240403144613281.png)
 
 也就是说，FS_AttrLoadModelFromBuff()传入的smash::attr::AttributeSDK类对象的某个smash::attr::AttributePredictor类型的成员是NULL，后面在smash::attr::AttributePredictor::InitModel()中，对smash::attr::AttributePredictor对象的某个成员赋值时，出现空指针异常，触发SIGSEGV了。
 
@@ -994,7 +994,7 @@ C/C++函数调用过程中，r0一般表示为
 
 #### **PC跑飞**
 
-![img](./assets/(null)-20240403144613333.(null))
+![img](./assets/android-stability-20240403144613333.png)
 
 http://t.wtturl.cn/v5xjWm/
 
@@ -1009,7 +1009,7 @@ http://t.wtturl.cn/v5xjWm/
 
 还是先从PC附近指令开始查：
 
-![img](./assets/(null)-20240403144613399.(null))
+![img](./assets/android-stability-20240403144613399.png)
 
 崩溃时，r4 = 0，所以fault addr = 0，发生SEG_MAPERR异常。
 
@@ -1017,15 +1017,15 @@ http://t.wtturl.cn/v5xjWm/
 
 上图中的push指令是xxx_nativeSimilarityCreateHandle()的起始地址，函数开始处r4是从r0赋值过来的。也就是说r0值是0，即xxx_nativeSimilarityCreateHandle()的第一个参数是NULL。
 
-![img](./assets/(null)-20240403144613421.(null))
+![img](./assets/android-stability-20240403144613421.png)
 
 看源码发现这个函数是jniEnv，一般只有native线程是jniEnv有可能会空，因此看了下崩溃时的java栈，发现崩溃线程是一个很正常的Java线程：
 
-![img](./assets/(null)-20240403144613500.(null))
+![img](./assets/android-stability-20240403144613500.png)
 
 不过从上面调用栈中，也发现一个问题，崩溃时调用的Java的native函数是：xxx.nativePornClassifierReleaseeHandle()。与其对应的Native函数是：
 
-![img](./assets/(null)-20240403144613458.(null))
+![img](./assets/android-stability-20240403144613458.png)
 
 这个函数只是调用了一个外部函数：PornClassifier_ReleaseHandle()，并没有对xxx_nativeSimilarityCreateHandle()的调用，那Native的调用栈是怎么来的呢？
 
@@ -1033,7 +1033,7 @@ http://t.wtturl.cn/v5xjWm/
 
 源码看不出来，只能用objdump看汇编代码（具体操作方法参考前一节内容）：
 
-![img](./assets/(null)-20240403144613477.(null))
+![img](./assets/android-stability-20240403144613477.png)
 
 xxx_nativePornClassifierReleaseHandle()中有一个很奇怪的指令：
 
@@ -1049,7 +1049,7 @@ xxx_nativeSimilarityCreateHandle()，并最终崩溃在xxx_nativeSimilarityCreat
 
 那为什么汇编代码会生成错误的指令呢？仔细看源码，发现其实是源码写错了：
 
-![img](./assets/(null)-20240403144613583.(null))
+![img](./assets/android-stability-20240403144613583.png)
 
 xxx_nativePornClassifierReleaseHandle()函数声明中是要返回jobject，但函数体中没有返回任何对象。可能因为有这种歧义，编译器生成了错误的指令，最终导致PC跑飞而崩溃。
 
@@ -1057,7 +1057,7 @@ xxx_nativePornClassifierReleaseHandle()函数声明中是要返回jobject，但�
 
 解决返回值不匹配的问题后，生成的汇编指令如下：
 
-![img](./assets/(null)-20240403144613503.(null))
+![img](./assets/android-stability-20240403144613503.png)
 
 这回就不会再崩溃了。
 
@@ -1069,7 +1069,7 @@ xxx_nativePornClassifierReleaseHandle()函数声明中是要返回jobject，但�
 
 如下面汇编指令：
 
-![img](./assets/(null)-20240403144613600.(null))
+![img](./assets/android-stability-20240403144613600.png)
 
 崩溃时的PC是指向`40ac4`，在函数开头，会用push指令将lr和其他通用寄存器存储在栈中。栈回溯其实就是通过查找栈中的lr，找到当前函数的返回地址，这样也就能找到是哪个函数在调用当前函数了。
 
@@ -1077,11 +1077,11 @@ xxx_nativePornClassifierReleaseHandle()函数声明中是要返回jobject，但�
 
 所以崩溃时是的lr应该就是指向je_free()的，该地址可以从tombstone中的stack数据中查到：
 
-![img](./assets/(null)-20240403144613614.(null))
+![img](./assets/android-stability-20240403144613614.png)
 
 其中push指令执行前sp = 0xaa677658
 
-![img](./assets/(null)-20240403144613727.(null))
+![img](./assets/android-stability-20240403144613727.png)
 
 push指令执行后：
 
@@ -1097,7 +1097,7 @@ push指令执行后：
 
 sub指令执行前sp = aa677640
 
-![img](./assets/(null)-20240403144613696.(null))
+![img](./assets/android-stability-20240403144613696.png)
 
 aa677640：r4
 
@@ -1111,15 +1111,15 @@ sub指令执行后sp = aa677638
 
 再回顾一下调用xxx_nativeSimilarityCreateHandle()的指令：
 
-![img](./assets/(null)-20240403144613477.(null))
+![img](./assets/android-stability-20240403144613477.png)
 
 调用xxx_nativeSimilarityCreateHandle()执行的函数是PornClassifier_ReleaseHandle()，它的汇编实现如下：
 
-![img](./assets/(null)-20240403144613746.(null))
+![img](./assets/android-stability-20240403144613746.png)
 
 最后调用的是blx r1，里面可能还会继续修改lr，但目前不清楚是什么函数。直接看源码：
 
-![img](./assets/(null)-20240403144613665.(null))
+![img](./assets/android-stability-20240403144613665.png)
 
 源码中可以看到，最后调用的是delete()，而delete()最终会调用free()来释放对象，而free()又会调用je_free()，je_free()再去调用它的子函数时，lr就成了je_free()中的某个地址。
 
@@ -1133,7 +1133,7 @@ sub指令执行后sp = aa677638
 
 和SEGV_MAPERR一样，首先要确定当前执行的指令：
 
-![img](./assets/(null)-20240403144613827.(null))
+![img](./assets/android-stability-20240403144613827.png)
 
 http://t.wtturl.cn/WXGCbb/
 
@@ -1141,7 +1141,7 @@ http://t.wtturl.cn/WXGCbb/
 
 查看PC附近的汇编指令：
 
-![img](./assets/(null)-20240403144613796.(null))
+![img](./assets/android-stability-20240403144613796.png)
 
 崩溃的指令是 `strb.w    sl, [r6, r2]`，其中：
 
@@ -1164,7 +1164,7 @@ r2 = 00018056
 
 我们再通过maps看下这个c2c27bd6所属的内存段：
 
-![img](./assets/(null)-20240403144613848.(null))
+![img](./assets/android-stability-20240403144613848.png)
 
 这个内存段是apk的文件映射，是只读属性，所以写入这个内存地址时CPU就报出SEGV_ACCERR异常。
 
@@ -1172,11 +1172,11 @@ r2 = 00018056
 
 出错的地址是r6和r2相关，其中r6的值c2c0fb80是从下面这条指令得来的：
 
-![img](./assets/(null)-20240403144613863.(null))
+![img](./assets/android-stability-20240403144613863.png)
 
 其中sp是当前栈顶的地址，#208是10进制表示的立即数，表示成16进制是0xd0，add指令将sp寄存器的值加上0xd0后赋值给r6寄存器。因此看起来r6是当前线程栈中的一个地址，所属内存段也符合线程栈的特点（参考[Android虚拟内存优化之精简线程栈](https://bytedance.feishu.cn/docs/doccn8pjzsrngS8Cn4Uz7nLcjKd)），加上r6附近的内存值看起来也没什么异常：
 
-![img](./assets/(null)-20240403144613917.(null))
+![img](./assets/android-stability-20240403144613917.png)
 
 所以r6的地址应该是没问题的，它是栈空间中存放"no-cache"字符串的一个buffer。
 
@@ -1184,7 +1184,7 @@ r2 = 00018056
 
 再看看r2值00018056，它是下面这条指令得了来的
 
-![img](./assets/(null)-20240403144613920.(null))
+![img](./assets/android-stability-20240403144613920.png)
 
 sub指令将r8值减去r5后赋给r2，因为是4字节的宽指令，因此sub后面也加了.w。
 
@@ -1192,11 +1192,11 @@ sub指令将r8值减去r5后赋给r2，因为是4字节的宽指令，因此sub�
 
 r8的值`e07e11a8`和r5值`e07c9152`都是Native堆空间内的地址，都是合法地址，无法判断谁对谁错：
 
-![img](./assets/(null)-20240403144613955.(null))
+![img](./assets/android-stability-20240403144613955.png)
 
 接下来看看这两段内存中的值：
 
-![img](./assets/(null)-20240403144614016.(null))
+![img](./assets/android-stability-20240403144614016.png)
 
 r5值指向字符串的一个地址，r8看不出来是什么。
 
@@ -1204,7 +1204,7 @@ r5值指向字符串的一个地址，r8看不出来是什么。
 
 再看看崩溃时的指令：
 
-![img](./assets/(null)-20240403144613796.(null))
+![img](./assets/android-stability-20240403144613796.png)
 
 崩溃点的下一条指令是blx，这是函数跳转指令，这个函数的参数r0、r1分别是r6和r5，也就是两个字符串地址。第三个参数看起来是一个长度值，在执行blx前给r6字符串写入结束符时崩溃的。
 
@@ -1240,7 +1240,7 @@ http://t.wtturl.cn/WVNRM9/
 
 查看PC附近的汇编指令：
 
-![img](./assets/(null)-20240403144614064.(null))
+![img](./assets/android-stability-20240403144614064.png)
 
 崩溃的指令是将r1、r2的值写入到r0偏移120字节的内存地址中，这个地址就是fault addr：
 
@@ -1252,13 +1252,13 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 从map表中可以看到，0xc558dc76是映射到地址空间的堆内存范围内的地址，也有写权限：
 
-![img](./assets/(null)-20240403144614499.(null))
+![img](./assets/android-stability-20240403144614499.png)
 
 
 
 但因为这个地址并非是4字节对齐的，CPU还是报了异常。不过并非所有的指令都对要求4字节对齐，ARM手册中描述如下：
 
-![img](./assets/(null)-20240403144614183.(null))
+![img](./assets/android-stability-20240403144614183.png)
 
 大部分的内存读写指令LDR和STR指令是不需要地址对齐，只有少数不常用的指令有对齐要求。
 
@@ -1266,7 +1266,7 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 线上的BUS_ADRERR错误都是类似特殊的指令：
 
-![img](./assets/(null)-20240403144614150.(null))
+![img](./assets/android-stability-20240403144614150.png)
 
 
 
@@ -1288,7 +1288,7 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 一般我们在C/C++代码中读文件有read和mmap两种方式：
 
-![img](./assets/(null)-20240403144614201.(null))
+![img](./assets/android-stability-20240403144614201.png)
 
 两者区别是：
 
@@ -1305,15 +1305,15 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 1. mmap后虚拟地址空间中就有了一块虚拟内存，此时还没有为这个地址分配物理内存
 
-<img src="./assets/(null)-20240403144614225.(null)" alt="img" style="zoom: 50%;" />
+![250](./assets/android-stability-20240403144614225.png)
 
 1. 当要读取buf内容时，CPU发现当前地址并未分配物理页，就会中断程序触发缺页异常
 
-<img src="./assets/(null)-20240403144614216.(null)" alt="img" style="zoom:50%;" />
+![295](./assets/android-stability-20240403144614216.png)
 
 1. 缺页异常流程先分配一个物理页，再通过文件系统的接口将文件内容读到物理页中
 
-<img src="./assets/(null)-20240403144614354.(null)" alt="img" style="zoom:50%;" />
+![266](./assets/android-stability-20240403144614354.png)
 
 1. 缺页异常结束，程序继续运行
 
@@ -1321,7 +1321,7 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 问题出现在第三部，当缺页异常流程通过文件系统接口去读取文件内容时可能会失败
 
-<img src="./assets/(null)-20240403144614361.(null)" alt="img" style="zoom:50%;" />
+![983](./assets/android-stability-20240403144614361.png)
 
 如果失败了，CPU就没法继续处理了，只能报BUS_ADRERR类的SIGBUS信号，杀死进程。
 
@@ -1336,13 +1336,13 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 接下来看一下具体例子：
 
-![img](./assets/(null)-20240403144614416.(null))
+![img](./assets/android-stability-20240403144614416.png)
 
 
 
 这类异常中的Tombstone中会多一个Crash message显示正在访问的文件相关的信息，比如路径，映射地址之类的，这个信息显然是从map表中获取的：
 
-![img](./assets/(null)-20240403144614515.(null))
+![img](./assets/android-stability-20240403144614515.png)
 
 
 
@@ -1354,11 +1354,11 @@ r0 + 120 = 0xc558dbfe + 0x78 = 0xc558dc76
 
 Native调用栈：
 
-![img](./assets/(null)-20240403144614478.(null))
+![img](./assets/android-stability-20240403144614478.png)
 
 Java调用栈：
 
-![img](./assets/(null)-20240403144614539-2126774.(null))
+![img](./assets/android-stability-20240403144614539-2126774.png)
 
 com.ss.android.socialbase.appdownloader.AppDownloadUtils.isApkInstalled()这个函数在调用PackageManager接口去访问sdcard下的文件导致的崩溃。
 
@@ -1382,13 +1382,13 @@ SIGTRAP是通过汇编指令bkpt触发CPU的预取指异常，并在内核态的
 
 bkpt指令常见于webview代码中的调试代码：
 
-![img](./assets/(null)-20240403144614539.(null))
+![img](./assets/android-stability-20240403144614539.png)
 
 
 
 PC指向的指令就是bkpt：
 
-![img](./assets/(null)-20240403144614606.(null))
+![img](./assets/android-stability-20240403144614606.png)
 
 
 
@@ -1412,13 +1412,13 @@ PC指向的指令就是bkpt：
 
 arm汇编指令集中的udf指令是ARM CPU无法识别的，类似SIGABRT和SIGTRAP，常用于主动崩溃。
 
-![img](./assets/(null)-20240403144614636.(null))
+![img](./assets/android-stability-20240403144614636.png)
 
 http://t.wtturl.cn/WgtrMD/
 
 看PC附近的指令：
 
-![img](./assets/(null)-20240403144614691.(null))
+![img](./assets/android-stability-20240403144614691.png)
 
 显然v8::base::OS::Abort()函数是通过udf指令实现了主动崩溃。
 
@@ -1432,7 +1432,7 @@ http://t.wtturl.cn/WgtrMD/
 
 看下面的例子：
 
-![img](./assets/(null)-20240403144614705.(null))
+![img](./assets/android-stability-20240403144614705.png)
 
 这类指令被破坏的情况常见于dex、odex、oat、jit等动态生成指令。
 
@@ -1440,7 +1440,7 @@ http://t.wtturl.cn/WgtrMD/
 
 还是先看PC附近的指令：
 
-![img](./assets/(null)-20240403144614721.(null))
+![img](./assets/android-stability-20240403144614721.png)
 
 咋一看，PC指向的指令很正常，是常见的sub指令，那为啥CPU会报SIGILL呢？
 
@@ -1448,7 +1448,7 @@ http://t.wtturl.cn/WgtrMD/
 
 熟悉ART的oat代码的同学应该能发现，当前PC指向的代码很像Java函数的入口地址的指令。正常的Java函数入口地址的指令如下：
 
-![img](./assets/(null)-20240403144614708.(null))
+![img](./assets/android-stability-20240403144614708.png)
 
 黄色部分的指令是我们常见的函数入口的指令，其中第三行是跟通常C/C++函数一样，是在保存寄存器，第一行和第二行是ART的栈溢出检测机制。
 
@@ -1462,7 +1462,7 @@ http://t.wtturl.cn/WgtrMD/
 
 第二步：从IP寄存器值指向的内存地址中读取一个字，写入IP寄存器（其实就是看地址能不能读）
 
-<img src="./assets/(null)-20240403144614771.(null)" alt="img" style="zoom:33%;" />
+![338](./assets/android-stability-20240403144614771.png)
 
 因此，检测代码必须是检测SP寄存器，但崩溃的指令是在检测PC寄存器，很可能指令是被破坏了。
 
@@ -1470,11 +1470,11 @@ http://t.wtturl.cn/WgtrMD/
 
 那如何证明当前PC地址是函数入口地址呢？我们先假设当前PC是函数的入口地址，那LR寄存器指向的是调用当前这个Java函数的指令的下一条指令。我们看一下LR附近的指令：
 
-![img](./assets/(null)-20240403144614810.(null))
+![img](./assets/android-stability-20240403144614810.png)
 
 LR指向的是thumb指令，因此LR中存储的是函数的返回地址+1，因此函数的返回地址是0xe2679edc，而它的上一条指令`blx  lr`就是调用Java函数的地方。而LR值是从上一条指令`ldr.w  lr, [r0, #36]`来的，是从r0指向的地址偏移36字节的地址中获取的。 查看r0附近的内存：
 
-![img](./assets/(null)-20240403144614859.(null))
+![img](./assets/android-stability-20240403144614859.png)
 
 r0的值是0xef520fe8，偏移36个字节的地址中存放的是0xe2b51ae5，而崩溃时PC值是0xe2b51ae4，两着差1是因为当前pc指向的指令是thumb指令。
 
@@ -1490,7 +1490,7 @@ r0的值是0xef520fe8，偏移36个字节的地址中存放的是0xe2b51ae5，�
 
 解释这个疑问需要查ARM手册：
 
-![img](./assets/(null)-20240403144614873.(null))
+![img](./assets/android-stability-20240403144614873.png)
 
 手册中写着，当sub.w指令的源寄存器编号是15，结果将不可预测(unpredictable)，这里的编号15的寄存器就是PC。
 
@@ -1498,7 +1498,7 @@ r0的值是0xef520fe8，偏移36个字节的地址中存放的是0xe2b51ae5，�
 
 这下基本就确定是指令被破坏，但我们还不清楚是内存中的指令出错，还是odex文件中的指令被破坏。这个只需要看当前用户出现这个问题的频率即可，单点查询的结果如下：
 
-![img](./assets/(null)-20240403144614977.(null))
+![img](./assets/android-stability-20240403144614977.png)
 
 看来是odex文件被破坏了，遇到这类问题只能卸载APP重新安装。
 
@@ -1553,7 +1553,7 @@ CPSR(Current Program Status Register) 的低8位（包括I、F、T和M[4：0]）
 
 下面看一下具体例子：
 
-![img](./assets/(null)-20240403144614921.(null))
+![img](./assets/android-stability-20240403144614921.png)
 
 http://t.wtturl.cn/WGoa46/
 
@@ -1565,7 +1565,7 @@ http://t.wtturl.cn/WGoa46/
 
 我们可以通过objdump或者hex2arm[调试工具：hex2arm使用方法](https://bytedance.feishu.cn/docs/doccnfsLQXiYURgFwidtnOEEPpe) 工具将机器码强制转换成Thumb指令，但这个例子中的因为lr和pc只相差1且lr是基数，因此lr附近的指令是以Thumb指令集解析的：
 
-![img](./assets/(null)-20240403144615014.(null))
+![img](./assets/android-stability-20240403144615014.png)
 
 可见，同一个组机器码，用ARM和Thumb指令集解析的结果截然不同。而且这里明显是用Thumb指令集解析的汇编指令看起来更像是正常的汇编代码。
 
@@ -1577,11 +1577,11 @@ http://t.wtturl.cn/WGoa46/
 
 再从libhelium.txt中查看pc、lr附近的指令：
 
-![img](./assets/(null)-20240403144615078.(null))
+![img](./assets/android-stability-20240403144615078.png)
 
 从lr值可以推断，崩溃前应该是执行过`blx 1b618 <coroutine_getcontext@plt>`，那会不会是这个函数返回的时候出错的呢？为此，查看了下coroutine_getcontext()的汇编代码：
 
-![img](./assets/(null)-20240403144615102.(null))
+![img](./assets/android-stability-20240403144615102.png)
 
 果然里面是通过`bx lr`指令返回的，bx是有可能改变状态寄存器的T位。但仔细看的话能发现lr在这个函数里没变过，而且又有`mov r2, r9`，崩溃时的r2和r9并不相同，所以上述推论不成立。
 
@@ -1597,11 +1597,11 @@ http://t.wtturl.cn/WGoa46/
 
 再去看看`ptDrawableEGL::makeCurrent()`完整实现，才发现这里获取CPU上下文的原因了：
 
-![img](./assets/(null)-20240403144615144.(null))
+![img](./assets/android-stability-20240403144615144.png)
 
 这里是在调用系统函数eglMakeCurrent()前，先注册SIGSEGV(11)的信号处理函数，调用后再还原信号处理函数。为什么要这么做呢？大概是eglMakeCurrent()这个系统函数经常出现SIGSEGV错误吧：
 
-![img](./assets/(null)-20240403144615224.(null))
+![img](./assets/android-stability-20240403144615224.png)
 
 因此，这里在注册信号处理函数后，先保存上下文，出现异常再用保存下来的上下文还原给CPU。
 
@@ -1609,7 +1609,7 @@ http://t.wtturl.cn/WGoa46/
 
 而本例中的历史栈中出现libEGL.so，这个说明在崩溃前是执行过eglMakeCurrent()。
 
-![img](./assets/(null)-20240403144615193.(null))
+![img](./assets/android-stability-20240403144615193.png)
 
 eglMakeCurrent()出现SIGSEGV异常，在信号处理函数中还原寄存器上下文后直接崩溃了。可能是因为崩溃前的指令是ARM指令，状态寄存器T位是0。而目前的保护机制并未对状态寄存器做保存和还原。因此，还原后CPU错误的认为当前指令是ARM指令，导致了SIGILL异常。
 
@@ -1631,7 +1631,7 @@ eglMakeCurrent()出现SIGSEGV异常，在信号处理函数中还原寄存器上
 
 这类异常是dvm虚拟机特有的。dvm虚拟机在GC或者打印trace文件时会suspend所有线程，如果有suspend失败的线程，就会给这个线程发送SIGSTKFLT信号。
 
-![img](./assets/(null)-20240403144615194.(null))
+![img](./assets/android-stability-20240403144615194.png)
 
 http://t.wtturl.cn/78oBm2/
 
@@ -1641,7 +1641,7 @@ http://t.wtturl.cn/78oBm2/
 
 以GC为例，GC线程给先每个线程设置suspend标志然后进入等待状态
 
-![img](./assets/(null)-20240403144615239.(null))
+![img](./assets/android-stability-20240403144615239.png)
 
 每个线程运行过程中，在一些特定点上（如Java函数跳转、for循环、JNI函数返回时）检查suspend标志，如果被设置了就会自动进入挂起状态，并且切换线程状态为非running状态。
 
@@ -1649,11 +1649,11 @@ http://t.wtturl.cn/78oBm2/
 
 当GC唤醒后检查每个线程状态，如果有一个线程依然处于running，那GC线程就会打印处于running状态的线程的trace，然后会继续睡眠。等尝试10次后还有running状态的线程。那就宣告suspend失败，GC线程在打印所有线程trace后调用dvmNukeThread()  
 
-![img](./assets/(null)-20240403144615439.(null))
+![img](./assets/android-stability-20240403144615439.png)
 
 dvmNukeThread()将给running状态的线程发送SIGSTKFLT杀死进程。
 
-![img](./assets/(null)-20240403144615304.(null))
+![img](./assets/android-stability-20240403144615304.png)
 
 
 
@@ -1663,19 +1663,19 @@ dvmNukeThread()将给running状态的线程发送SIGSTKFLT杀死进程。
 
 日志中显示3201线程等待threadid=55的线程的suspend，等了10次还是失败，最终发送SIGSKTKFLT给threadid=42的线程。日志中看出这个信号是3337线程收到的，可见threadid=55线程就是3337线程。
 
-![img](./assets/(null)-20240403144615518.(null))
+![img](./assets/android-stability-20240403144615518.png)
 
 从Logcat中也能看到threadid=55的详细信息：
 
-![img](./assets/(null)-20240403144615445.(null))
+![img](./assets/android-stability-20240403144615445.png)
 
 这个threadid=55 sysTid=3337的线程当前状态为RUNNABLE，但从崩溃时的调用栈我们看到它是Native层等待状态，这种一般是Native状态才对：
 
-![img](./assets/(null)-20240403144615194.(null))
+![img](./assets/android-stability-20240403144615194.png)
 
 从Tombstone的调用栈能看出dvmDexChangeDex2()函数被一个futex锁给block了，正常来说这种情况下虚拟机应该是VMWAIT状态，为什么现在是RUNNABLE状态呢？查看源码发现：
 
-![img](./assets/(null)-20240403144615445-2126775.(null))
+![img](./assets/android-stability-20240403144615445-2126775.png)
 
 正如注释描述，虚拟机觉得这个函数不会太耗时，所以就没切换成VMWAIT状态。而出问题时却被dvmLockMutex(&pDvmDex->modLock)给block了，也就是说别的线程已经持有了这个锁。
 
@@ -1685,7 +1685,7 @@ dvmNukeThread()将给running状态的线程发送SIGSTKFLT杀死进程。
 
 从代码里搜索modLock锁：
 
-![img](./assets/(null)-20240403144615478.(null))
+![img](./assets/android-stability-20240403144615478.png)
 
 有三处持锁、释放锁的函数：
 
@@ -1697,9 +1697,9 @@ dvmNukeThread()将给running状态的线程发送SIGSTKFLT杀死进程。
 
 可以从Tombstone和Logcat文件中的调用栈中查找这三个函数，就能发现3201线程的调用栈：
 
-![img](./assets/(null)-20240403144615545.(null))
+![img](./assets/android-stability-20240403144615545.png)
 
-![img](./assets/(null)-20240403144615725.(null))
+![img](./assets/android-stability-20240403144615725.png)
 
 com.ss.android.articl.news.launch.boost.tasks.h$7.run()函数调用getDex()函数，最终在Java_java_lang_Class_getDex()中调用dvmChangeStatus()进入suspend状态。
 
@@ -1707,15 +1707,15 @@ com.ss.android.articl.news.launch.boost.tasks.h$7.run()函数调用getDex()函�
 
 查看Java_java_lang_Class_getDex()的源码：
 
-![img](./assets/(null)-20240403144615712.(null))
+![img](./assets/android-stability-20240403144615712.png)
 
 这里dev_dex->modLock持锁后只是调用了NewGlobalRef()函数:
 
-![img](./assets/(null)-20240403144615640.(null))
+![img](./assets/android-stability-20240403144615640.png)
 
 NewGlobalRef()中需要改变Java对象，因此在函数开始时会调用dvmChangeStatus(),试图将虚拟机运行状态设置为RUNNING状态。这时如果GC已经触发了Suspend流程，dvmChangeStatus()就会进入等待状态：
 
-![img](./assets/(null)-20240403144615744.(null))
+![img](./assets/android-stability-20240403144615744.png)
 
 
 
@@ -1753,13 +1753,13 @@ NewGlobalRef()中需要改变Java对象，因此在函数开始时会调用dvmCh
 
 arm中的除法是编译器内敛函数__aeabi_idiv()实现的，__aeabi_idiv()会判断除数为0，就调用__aeabi_idiv0()，__aeabi_idiv0()又调用raise()、tgkill()等系统库函数将SIGFPE信号发送给当前线程：
 
-![img](./assets/(null)-20240403144615746.(null))
+![img](./assets/android-stability-20240403144615746.png)
 
 
 
 看下例子：
 
-![img](./assets/(null)-20240403144615754.(null))
+![img](./assets/android-stability-20240403144615754.png)
 
 SIGFPE类异常调用栈中通常有__aeabi_ldiv0、__aeabi_idiv0等编译器内敛函数，我们只需要看它的上一个栈帧就可以了。上面这个问题就是buffer.hpp的69行中的除零语句导致的崩溃。
 
@@ -1771,21 +1771,21 @@ SIGSYS被定义为错误的系统调用异常，但实际似乎和系统调用�
 
 看一个slardar上TOP1的SIGSYS：
 
-![img](./assets/(null)-20240403144615837.(null))
+![img](./assets/android-stability-20240403144615837.png)
 
 http://t.wtturl.cn/7Lo91H/
 
 既然是错误的系统调用，那PC指向的指令应该是系统调用指令(svc or swi)，不过：
 
-![img](./assets/(null)-20240403144615895.(null))
+![img](./assets/android-stability-20240403144615895.png)
 
 看到PC指向的指令并非是系统调用指令，且PC附近的指令比较杂乱。根据之前的经验可能是状态寄存器的T位错了。用objdump或者hex2arm[调试工具：hex2arm使用方法](https://bytedance.feishu.cn/docs/doccnfsLQXiYURgFwidtnOEEPpe)将当前指令转换成Thumb指令：
 
-![img](./assets/(null)-20240403144615910.(null))
+![img](./assets/android-stability-20240403144615910.png)
 
 果然切换到Thumb指令后代码规整多了，通过反编译SO也能确定这块代码确实是Thumb指令：
 
-![img](./assets/(null)-20240403144615954.(null))
+![img](./assets/android-stability-20240403144615954.png)
 
 从SO反汇编的代码里又发现一个线索，原来这个代码和5.3节中的上下文保护的黑客技是同一个代码，看来又是黑科技的锅。这个黑科技为啥会导致strex指令触发SIGSYS信号目前还不清楚，可能看源码或许能找到原因。
 
@@ -1802,7 +1802,7 @@ http://t.wtturl.cn/7Lo91H/
 
 另外，从Slardar上的数据可以看出这类问题只有华为机型上有：
 
-![img](./assets/(null)-20240403144615984.(null))
+![img](./assets/android-stability-20240403144615984.png)
 
 [strex](http://chinaunix.net/uid-24999560-id-3908239.html)指令是用于多CPU架构下内存地址的独占访问，依赖CPU芯片的设计，也许这次刚好是libhelium的黑科技撞上了华为芯片的某个BUG（纯属瞎猜）。
 

@@ -28,7 +28,7 @@ class A {
 
 对于 Spring 来说，一个 IOC 容器无非就是收容了所有的类，我们可以使用如下的一个小程序来模拟(代码在 samples/simple_ioc 中)：
 
-<img src="./assets/image-20231002124608961.png" alt="image-20231002124608961" style="zoom:50%;" />
+![image-20231002124608961|342](./assets/image-20231002124608961.png)
 
 我们使用一个 json 来描述需要存放的容器类，很简单，一个是类的全路径信息，一个是类的 id：
 

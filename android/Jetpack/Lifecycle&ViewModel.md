@@ -453,7 +453,7 @@ E/SecondFragment: DiceRollViewModel = com.example.viewmodel.DiceRollViewModel@74
 
 然后还是需要看一下官网中的经典图：
 
-<img src="./assets/image-20240306185716806.png" alt="image-20240306185716806" style="zoom:50%;" />
+![image-20240306185716806|393](./assets/image-20240306185716806.png)
 
 在上面的代码中，我们获取 ViewModel 的时候是这样的：
 

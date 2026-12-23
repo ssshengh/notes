@@ -237,7 +237,7 @@ LineNumberTable_attribute 结构的各个 field 如下：
 
 JVM 是一个基于栈的虚拟机，每个线程都有一个虚拟机栈用来存储栈帧（stack frame），栈帧是用于支持虚拟机进行方法调用和方法执行的数据结构，**栈帧随着方法调用而创建，随着方法结束而销毁**。每个栈帧可以简单的认为由三部分组成：
 
-<img src="./assets/(null)-20230921120056412.(null)" alt="img" style="zoom:50%;" />
+![640](./assets/jvm-20230921120056412.png)
 
 局部变量表的大小在编译期间就已经确定，一般用来缓存一些临时数据，JVM 会把局部变量区当成一个数组，里面会依次缓存 this 指针（非静态方法）、参数、局部变量。
 
@@ -392,7 +392,7 @@ public int add();
 
 局部变量表的长度为 3，操作数栈的的深度为 2：
 
-<img src="./assets/(null)-20230921120056459.(null)" alt="img" style="zoom:50%;" />
+![640](./assets/jvm-20230921120056459.png)
 
 局部变量表的容量单位是变量槽（Variable Slot）。每个变量槽最大的存储长度是 32 位，因此上面提到对于 byte、char、boolean、short、int、float、reference 是占用 1 个变量槽，对于 double、long 类型占用 2 个变量槽。
 
@@ -400,7 +400,7 @@ public int add();
 
 如 add 的字节码中 descriptor: ()I。描述符的作用是描述字段的数据类型、方法的参数列表（包括数量、类型以及顺序）和返回值。一般对象类型末尾都会加一个“;”来表示全限定名的结束。在字节码中，各个地方的描述符都遵守同一套逻辑，这里有一张表进行了详细的描述：
 
-<img src="./assets/image-20230921141708529.png" alt="image-20230921141708529" style="zoom:50%;" />
+![image-20230921141708529|775](./assets/image-20230921141708529.png)
 
 举例：
 
@@ -468,7 +468,7 @@ opcode 占用一个字节，也就是说最多支持 256 个指令。有些指�
 
 综上，局部变量表、操作数栈和常量池的关系可汇总如下：
 
-![img](./assets/(null)-20230921120056509.(null))
+![img](./assets/jvm-20230921120056509.png)
 
 # 解析 .class 文件
 
@@ -506,7 +506,7 @@ fn read_version(&mut self) -> ClassFileParserResult<()> {
 
 较为复杂的是读取常量池(其 idx 从 1 开始，但是语言中一般 0 开始)：
 
-<img src="./assets/image-20230919142520538.png" alt="image-20230919142520538" style="zoom:50%;" />
+![image-20230919142520538|258](./assets/image-20230919142520538.png)
 
 ```rust
 fn read_constants(&mut self) -> ClassFileParserResult<()> {
@@ -605,7 +605,7 @@ fn read_interfaces(&mut self) -> ClassFileParserResult<()> {
 
 然后读取字段与方法：
 
-<img src="./assets/image-20230919144842840.png" alt="image-20230919144842840" style="zoom:50%;" /><img src="./assets/image-20230919144949636.png" alt="image-20230919144949636" style="zoom:50%;" />
+![image-20230919144842840|364](./assets/image-20230919144842840.png)![image-20230919144949636|374](./assets/image-20230919144949636.png)
 
 ```rust
 fn read_fields(&mut self) -> ClassFileParserResult<()> {

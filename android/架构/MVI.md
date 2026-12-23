@@ -32,7 +32,7 @@ MVC 是所有架构的基础，其将软件分为了三部分：
 - 控制器（Controller）：业务逻辑
 - 模型（Model）：数据保存
 
-<img src="./assets/image-20240423134634597.png" alt="image-20240423134634597" style="zoom: 50%;" />
+![image-20240423134634597|588](./assets/image-20240423134634597.png)
 
 通信模式如上：
 
@@ -42,11 +42,11 @@ MVC 是所有架构的基础，其将软件分为了三部分：
 
 接受用户指令时，MVC 可以分成两种方式。一种是通过 View 接受指令，传递给 Controller；另一种是直接通过controller接受指令。
 
-<img src="./assets/image-20240423135015318.png" alt="image-20240423135015318" style="zoom:50%;" /><img src="./assets/image-20240423135043246.png" alt="image-20240423135043246" style="zoom:50%;" />
+![image-20240423135015318|530](./assets/image-20240423135015318.png)![image-20240423135043246|473](./assets/image-20240423135043246.png)
 
 实际上也有更灵活的方式：
 
-<img src="./assets/image-20240423135340573.png" alt="image-20240423135340573" style="zoom:50%;" />
+![image-20240423135340573|588](./assets/image-20240423135340573.png)
 
 1. 用户可以向 View 发送指令（DOM 事件），再由 View 直接要求 Model 改变状态。
 2. 用户也可以直接向 Controller 发送指令（改变 URL 触发 hashChange 事件），再由 Controller 发送给 View。
@@ -62,7 +62,7 @@ MVC 是所有架构的基础，其将软件分为了三部分：
 
 MVP 模式将 Controller 改名为 Presenter，同时改变了通信方向。
 
-<img src="./assets/image-20240423140107427.png" alt="image-20240423140107427" style="zoom:50%;" /><img src="./assets/image-20240423141522660.png" alt="image-20240423141522660" style="zoom: 25%;" />
+![image-20240423140107427|500](./assets/image-20240423140107427.png)![image-20240423141522660|597](./assets/image-20240423141522660.png)
 
 在 MVP 架构中：
 
@@ -80,7 +80,7 @@ MVP 模式将 Controller 改名为 Presenter，同时改变了通信方向。
 
 ## MVVM
 
-<img src="./assets/image-20240423153052519-3857456.png" alt="image-20240423153052519" style="zoom:50%;" />
+![image-20240423153052519|278](./assets/image-20240423153052519-3857456.png)
 
 到 MVVM 时代之后，相比 MVC 以及 MVP 时代，一些比较关键的地方已经固化下来了：
 
@@ -143,4 +143,4 @@ MVP 模式将 Controller 改名为 Presenter，同时改变了通信方向。
 
 上面的组成部分比较抽象，我们直接看 gif 即可：
 
-<img src="./assets/ReduxDataFlowDiagram-49fa8c3968371d9ef6f2a1486bd40a26.gif" alt="ReduxDataFlowDiagram-49fa8c3968371d9ef6f2a1486bd40a26" style="zoom:50%;" />
+![ReduxDataFlowDiagram-49fa8c3968371d9ef6f2a1486bd40a26|720](./assets/ReduxDataFlowDiagram-49fa8c3968371d9ef6f2a1486bd40a26.gif)

@@ -605,4 +605,4 @@ fun MyScreen(viewModel = MyViewModel()) {
 
 ## 对比图
 
-![img](./assets/1*z4Y5uZ_CU1g3gr1ubA5OVg.png)
+![img](./assets/1-z4Y5uZ_CU1g3gr1ubA5OVg.png)

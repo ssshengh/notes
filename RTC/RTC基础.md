@@ -43,7 +43,7 @@ WebRTC的初衷是两个浏览器间建立P2P通信，但是视频会议通常�
 
 在业务日志中搜索“signal_manager”可以查询信令服务器相关的日志，如下图：
 
-![img](./assets/(null)-20231115193002288.(null))
+![img](./assets/rtc-20231115193002288.png)
 
 - JoinRoom、updateSubscribe、updateStreamAttributes等都是客户端向信令服务器发送的信令；
 - onAddStream、onRemoveStream等都是信令服务器下发给客户端的信令。
@@ -62,7 +62,7 @@ WebRTC的初衷是两个浏览器间建立P2P通信，但是视频会议通常�
 
 对于视频会议这种多人音视频通信场景，有以下三种网络结构（黑色圆点表示参会人，黑色方块表示服务器）：
 
-![img](./assets/(null)-20231115193002232.(null))
+![img](./assets/rtc-20231115193002232.png)
 
 Lark视频会议是SFU，即客户端与媒体服务器进行音视频流传输。
 
@@ -95,7 +95,7 @@ NAPT维护了一张表，存放了“内网IP+端口”和“外网IP+端口”�
 - 一旦内部地址`iAddr:iPort`映射到`eAddr:ePort`，所有来自`iAddr:iPort`的数据包都由`eAddr:ePort`向外发送。
 - 任意外部主机只要发送数据包到`eAddr:ePort`，都能到达`iAddr:iPort`。
 
-![img](./assets/(null)-20231115193002247.(null))
+![img](./assets/rtc-20231115193002247.png)
 
 如上图所示，只要Client1通过一个`10.0.0.1:3000`发送数据给Server1，Server2就能通过向之前的出口地址（`172.217.194.113:8080`）发送数据传达给Client1。
 
@@ -104,7 +104,7 @@ NAPT维护了一张表，存放了“内网IP+端口”和“外网IP+端口”�
 - 一旦内部地址`iAddr:iPort`映射到`eAddr:ePort`，所有来自`iAddr:iPort`的数据包都由`eAddr:ePort`向外发送。【和完全锥形NAT相同】
 - 只有接收过`iAddr:iPort`数据包的外部主机`nAddr:any`（any表示端口不限），发送数据包给`eAddr:ePort`，才会到达`iAddr:iPort`。
 
-![img](./assets/(null)-20231115193002240.(null))
+![img](./assets/rtc-20231115193002240.png)
 
 如上图所示，只要Client1通过一个`10.0.0.1:3000`发送数据给Server1，则只有Server1能通过向之前的出口地址（`172.217.194.113:8080`）发送数据传达给Client1，Server2向该出口地址发数据就传不到Client1。
 
@@ -113,7 +113,7 @@ NAPT维护了一张表，存放了“内网IP+端口”和“外网IP+端口”�
 - 一旦内部地址`iAddr:iPort`映射到`eAddr:ePort`，所有来自`iAddr:iPort`的数据包都由`eAddr:ePort`向外发送。【和完全锥形NAT相同】
 - 只有接收过`iAddr:iPort`数据包的外部主机`nAddr:nPort`（端口限制），发送数据包给`eAddr:ePort`，才会到达`iAddr:iPort`。
 
-![img](./assets/(null)-20231115193002385.(null))
+![img](./assets/rtc-20231115193002385.png)
 
 如上图所示，只要Client1通过一个`10.0.0.1:3000`发送数据给Server1的4443端口，则只有Server1的4443端口能通过向之前的出口地址（`172.217.194.113:8080`）发送数据传达给Client1，Server1的其他端口向该出口地址发数据就传不到Client1。
 
@@ -122,7 +122,7 @@ NAPT维护了一张表，存放了“内网IP+端口”和“外网IP+端口”�
 - 内部地址`iAddr:iPort`和外部主机`rAddr:rPort`，形成一个四元组`iAddr, iPort, rAddr, rPort`，只要四元组不同取值，NAT都会映射到不同的外网IP和端口。
 - 只有曾经接收过`iAddr:iPort`发送的数据包的外部主机，才能把数据包发回。
 
-![img](./assets/(null))
+![img](./assets/rtc-overview.png)
 
 举个例子，内网地址为`10.0.0.1:8000`，如果要发送数据给同一个外部主机`192.248.22.100`.，但是外部主机的端口不同（分别是3000和4000），则在NAT上还是会有两条映射，内网IP+端口都是`10.0.0.1:8000`。
 
@@ -136,7 +136,7 @@ NAPT维护了一张表，存放了“内网IP+端口”和“外网IP+端口”�
 2. 如果C1和C2都在锥形NAT内，则C1和C2分别通过**[STUN](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#rkeQPK)**[服务器](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#rkeQPK)获取自己的出口IP和端口，通过SDP Offer/Answer完成信息交换，从而实现NAT穿透。
 3. 如果C1或C2有一个在对称NAT内，则STUN的方式不能实现NAT穿透，需要**[TURN](https://bytedance.feishu.cn/docs/doccnS2Rzk9dkJATcyx0NThXsve#gjMgZZ)**服务器作为转发服务器（Relay Server），A和B分别和TURN服务器建立UDP/TCP连接，TURN服务器负责转发媒体数据。
 
-![img](./assets/(null)-20231115193002370.(null))
+![img](./assets/rtc-20231115193002370.png)
 
 在Lark视频会议中，由于采用SFU的方式，客户端直接和媒体服务器建连，而媒体服务器是公网地址，因此相比上述的NAT穿透逻辑有所简化。
 
@@ -154,7 +154,7 @@ STUN服务器的功能是让客户端知道自己的出口IP和端口。客户�
 
 STUN协议是基于UDP的应用层协议，STUN报文的格式如下：
 
-![img](./assets/(null)-20231115193002443.(null))
+![img](./assets/rtc-20231115193002443.png)
 
 在报文头中，比较重要的有：
 
@@ -169,15 +169,15 @@ STUN协议是基于UDP的应用层协议，STUN报文的格式如下：
 
 在Lark视频会议中，媒体服务器充当了STUN服务器，客户端和媒体服务器会定期通过stun协议的Binding Request和Binding Response相互ping/pong，用来判断ICE连接状态：
 
-![img](./assets/(null)-20231115193002494.(null))
+![img](./assets/rtc-20231115193002494.png)
 
 客户端的Binding Request：
 
-![img](./assets/(null)-20231115193002670.(null))
+![img](./assets/rtc-20231115193002670.png)
 
 客户端的Binding Response：
 
-![img](./assets/(null)-20231115193002586.(null))
+![img](./assets/rtc-20231115193002586.png)
 
 虽然Response的XOR-MAPPED-ADDRESS属性中有客户端的出口IP和端口（101.87.183.27:28827），但是在Lark视频会议中实际并没有使用。
 
@@ -419,7 +419,7 @@ ICE（交互式连通性建立，Interactive Connectivity Establishment）是一
 
 ## 基本流程
 
-![img](./assets/(null)-20231115193002622.(null))
+![img](./assets/rtc-20231115193002622.png)
 
 从上图可知，基本步骤如下：
 
@@ -450,7 +450,7 @@ Lark视频会议中，客户端的SDP Offer中是不会带本机的candidate的�
 
 按照Candidate Pair的顺序做连通性检查，连通性检查是通过STUN协议完成（俗称ping pong），如下图。
 
-![img](./assets/(null)-20231115193002622-0047802.(null))
+![img](./assets/rtc-20231115193002622-0047802.png)
 
 每个Candidate Pair都有各自的连通状态：
 
@@ -464,7 +464,7 @@ Lark视频会议中，客户端的SDP Offer中是不会带本机的candidate的�
 
 ICE的整体状态：
 
-![img](./assets/(null)-20231115193002657.(null))
+![img](./assets/rtc-20231115193002657.png)
 
 - new：ICE正在收集Candidate Pair。
 - checking：Candidate Pair准备完成，校验中。

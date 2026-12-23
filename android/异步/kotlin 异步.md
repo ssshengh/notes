@@ -351,7 +351,7 @@ Active 协程体的完成或调用CompletableJob.complete都可以将 Job 转换
 
 我们先来看看 Dispatcher 的 UML 图：
 
-<img src="./assets/image-20240226114724871.png" alt="image-20240226114724871" style="zoom:50%;" />
+![image-20240226114724871|613](./assets/image-20240226114724871.png)
 
 其中，。CoroutineContext 是一个接口，它的实现包括协程调度器（请参阅CoroutineDispatcher），因此 Dispatcher 本质上就是一个 Context。
 

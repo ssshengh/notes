@@ -175,7 +175,7 @@ public class TransformManager extends FilterableStreamCollection {
 ```
 
 getReferencedScopes()区别于getScopes()，复写transform()并不会覆盖Android原来的.class文件转换成dex文件的过程。该方法主要用来该自定义的Transform并不想处理任何input文件的内容，仅仅只是想查看input文件的内容的作用域范围。 如下源码有一段解释：
-![image-20230721101052957](/Users/bytedance/Library/Application Support/typora-user-images/image-20230721101052957.png)
+> 待补图 · 原文件 `image-20230721101052957.png`
 
 所以要实现只查看input文件的内容，设置getReferencedScopes()的作用域范围，同时需要将getScopes()返回一个空集合，如上代码所示。这样在transform()可以查看该.class文件转换成dex文件的过程，不改变原来Android的打包apk的逻辑。
 

@@ -242,7 +242,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 类似的操作还有：
 
-<img src="./assets/image-20230928101336324.png" alt="image-20230928101336324" style="zoom:50%;" />
+![image-20230928101336324|848](./assets/image-20230928101336324.png)
 
 ## 更改类型
 

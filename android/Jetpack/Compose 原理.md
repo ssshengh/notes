@@ -24,7 +24,7 @@ Compose 也好，React、Flutter 也好，这些声明式 UI 框架的代码本�
 
 **因此，一个简单的应用程序就是执行这个渲染方法，将数据转换成的节点树渲染到屏幕上，并在每一次数据变化时响应数据的变化来重新渲染更新界面**。简单的流程图如下：
 
-<img src="./assets/image-20240507093027446.png" alt="image-20240507093027446" style="zoom:50%;" />
+![image-20240507093027446|751](./assets/image-20240507093027446.png)
 
 上面的过程很像 Redux 提供的数据更新公式：(状态+事件) => 状态
 
@@ -32,7 +32,7 @@ Compose 也好，React、Flutter 也好，这些声明式 UI 框架的代码本�
 
 实现了基本的节点 Node 类型之后，我们可以在基本的节点类型上定义一些具体的**节点类型**，比如：
 
-<img src="./assets/image-20240507093211960.png" alt="image-20240507093211960" style="zoom:50%;" />
+![image-20240507093211960|1242](./assets/image-20240507093211960.png)
 
 这里的 Stack 和 Text 都是 Node 的子类型，Node ，Stack ，Text 可以类比为 View ，ViewGroup ，以及具体的 TextView 。Stack 为非叶子节点的抽象表示，Text 为叶子节点的抽象表示。
 
@@ -166,7 +166,7 @@ Compose 是对 Kotlin 编译器的激进改造，黑魔法的部分基本都是�
 
 Jetpack Compose 在发布时并不跟随 Android 平台的发布而发布，而是以 UI 组件库的形式独立发布更新。其核心工具包由上至下主要包括以下 6 个分包：
 
-<img src="./assets/image-20240507094842656.png" alt="image-20240507094842656" style="zoom:50%;" />
+![image-20240507094842656|651](./assets/image-20240507094842656.png)
 
 JetPack Compose 不仅仅可以用于构建原生 Android 界面，也可以用于构建 Web 和 Desktop 界面，这得益于其良好的分层设计。除了compiler，基本上每一层都是基于较底层的公共 API 构建的，同时通过组合功能来创建更高级别的组件，还支持根据需要替换任何层。其中，compiler 和 runtime 是构建 Compose 的声明式 UI 框架的基础，与界面无关，只提供 UI 树的构建，管理等功能，用于将数据转换成的节点组合成一颗完整的 UI 树。而在此基础上各平台只需要再实现 UI 的渲染，就可以形成一套完整的声明式 UI 框架。在 Compose for Android 中，这个节点就是 LayoutNode ，界面的渲染主要就是通过 ui 层提供的方法实现。
 
@@ -211,7 +211,7 @@ internal class SlotTable : CompositionData, Iterable<CompositionGroup> {
 
 SlotTable 有两个数组成员，`groups` 数组存储 Group 信息，`slots` 存储 Group 所辖的数据。用数组替代结构化存储的好处是可以提升对“树”的访问速度。 Compose 中重组的频率很高，重组过程中会不断的对 SlotTable 进行读写，而访问数组的时间复杂度只有 O(1)，所以使用线性数组结构有助于提升重组的性能（这个原因后面在 gap buffer 会说）。结构如下：
 
-![img](./assets/c30a65e877b8415396a26c9547537c8f~tplv-k3u1fbpfcp-zoom-in-crop-mark:1512:0:0:0.awebp)
+![img](./assets/c30a65e877b8415396a26c9547537c8f.webp)
 
 slots 是真正存储数据的地方，Composable 执行过程中可以产生任意类型的数据，所以数组类型是 `Any?`。每个 Gorup 关联的 Slot 数量不定，Slot 在 slots 中按照所属 Group 的顺序依次存放。
 
@@ -385,7 +385,7 @@ This is the way the world as we know it [                   ]started out.
 
 比如：假定 gap 要从 [old, old + gap_len] 移动到 [new, new + gap_len] ，只需要将 [old + gap_len, new + gap_len] 中数据复制到 [old, new] 中，再将 [new, new + gap_len] 中元素清空作为 gap 即可。因此，时间复杂度是 O(n) ：
 
-<img src="./assets/image-20240507103156157.png" alt="image-20240507103156157" style="zoom:50%;" />
+![image-20240507103156157|444](./assets/image-20240507103156157.png)
 
 扩容同理，可以类比于数组末尾有一个 gap ，将数组末尾的 gap 移动到原来的 gap 后面，对数组扩容即可。
 
@@ -523,11 +523,11 @@ SingleText 中的 Text 调用等也会产生 Group 对象，实际构建的 Grou
 
 在 Slot 数组中，则会事无巨细地存储每个 Group 的具体信息：
 
-<img src="./assets/image-20240508101812233.png" alt="image-20240508101812233" style="zoom:50%;" />
+![image-20240508101812233|527](./assets/image-20240508101812233.png)
 
 数据结构现在已经持有了来自组合的所有对象，整个树的节点也已经按照深度优先遍历的执行顺序排列。这也是为什么说利用 SlotTable 和 Group 的概念可以用一个数组来表示一个树形结构:
 
-<img src="./assets/image-20240508101914827.png" alt="image-20240508101914827" style="zoom:50%;" />
+![image-20240508101914827|493](./assets/image-20240508101914827.png)
 
 正如前面说到，这些组对象并不直接一一对应生成的 UI 树的节点，而是通过将节点分组，用来管理 UI 变化过程中可能发生的节点移动或者插入等情况。在数据发生变化导致 UI 变化的这个过程中，所用到的重要概念就是 **Positional Memoization。**
 
@@ -631,7 +631,7 @@ SingleText 中的 Text 调用等也会产生 Group 对象，实际构建的 Grou
 
 当读写头(Composer)在纸带(SlotTabel)上从头到尾走一遍并执行相应代码时，就会执行构建 UI 树的节点以及 将节点插入到 UI 树上的逻辑，当遍历完这个 SlotTable ，最终的 UI 节点树也构建完成，我们可以用下图展示过程：
 
-<img src="./assets/image-20240508102707688.png" alt="image-20240508102707688" style="zoom:50%;" />
+![image-20240508102707688|1009](./assets/image-20240508102707688.png)
 
 上面可以看到，深色部分展示了所谓位置记忆话的概念，本质上就是缓存了一次光标(当前的修改的数据)的位置，然后差量更新。目标是在每一次 View 树重建时，能够基于位置**复用之前执行时创建的 Node**，而不是每次重新构建一个新的 Node 对象。
 
@@ -1322,7 +1322,7 @@ setContent 方法的主要作用就是创建了一个 ComposeView ，最终还�
 
 结合以上分析，Android 的一个纯 Compose 页面的页面层级大致如下：
 
-<img src="./assets/image-20240509093908099.png" alt="image-20240509093908099" style="zoom:50%;" />
+![image-20240509093908099|666](./assets/image-20240509093908099.png)
 
 这里的 ComposeView 继承自 AbstractComposeView，是一个 ViewGroup，用于在视图层次结构中承载 Compose 内容。其 addView 相关方法只能添加一个 AndroidComposeView，不会添加其他类型的 View ，也不会添加更多的 View，并不负责 Compose 页面的具体渲染过程，而是靠 Compose 的AndroidComposeView 来实现的，布局与绘制都通过此类触发实现。
 

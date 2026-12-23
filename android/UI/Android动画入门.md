@@ -78,7 +78,7 @@ override fun finish() {
 
 属性动画是在一定时间间隔内，不断改变某个对象的属性值，通过重绘实现动画效果。其继承组合关系如下：
 
-<img src="./assets/image-20240511130339864.png" alt="image-20240511130339864" style="zoom:50%;" />
+![image-20240511130339864|696](./assets/image-20240511130339864.png)
 
 ### 基本用法
 
@@ -269,7 +269,9 @@ button?.setOnClickListener {
 
 > 上面代码只会执行到 1000，而不是每次增加 1000，因此看起来仅执行了一次，如果要支持执行多次，需要使用 translationXBy
 
-<video src="./video/demo1_properityAnimator.mp4"></video>
+![[android/UI/video/demo1_properityAnimator.mp4]]
+
+[属性动画示例 1](./video/demo1_properityAnimator.mp4)
 
 总的来说 ViewPropertyAnimator 支持的动画：
 
@@ -299,7 +301,7 @@ button?.setOnClickListener {
 
 插值器的作用是：根据时间流速的百分比计算属性的百分比，也即一个动画的速度/时间模型。
 
-![img](./assets/1731255307aece87~tplv-t2oaga2asx-jj-mark:3024:0:0:0:q75.png)
+![img](./assets/1731255307aece87.png)
 
 不同插值器有不同的效果，例如弹跳效果：
 
@@ -315,7 +317,9 @@ button?.setOnClickListener {
 }
 ```
 
-<video src="./video/demo2_properityAnimator.mp4"></video>
+![[android/UI/video/demo2_properityAnimator.mp4]]
+
+[属性动画示例 2](./video/demo2_properityAnimator.mp4)
 
 类似的，还有贝塞尔效果`PathInterpolator(0.3f, 1.3f, 0.3f, 1f)`等:
 
@@ -464,7 +468,9 @@ button?.setOnClickListener {
 }
 ```
 
-<video src="./video/demo3_objectAnimatior.mp4"></video>
+![[android/UI/video/demo3_objectAnimatior.mp4]]
+
+[ObjectAnimator 示例](./video/demo3_objectAnimatior.mp4)
 
 它内部的执行过程大概有三步:
 1.根据动画的参数,将初始值平滑过渡到结束值;

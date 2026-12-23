@@ -298,13 +298,13 @@ google提供了一套系统组件，能较低成本实现两个容器嵌套滚�
 
 目前有三个版本，每个版本都有bug，https://blog.rubitree.com/15467469615604.html#toc_1 关于这个组件的bug，这篇文章讲的很好
 
-![img](./assets/(null)-20240710112341040.(null))
+![img](./assets/touch-20240710112341040.png)
 
 #### CordinatorLayout/AppbarLayout吸顶组件
 
 google官方提供了一个方便实现MaterialDesign悬浮吸顶的组件
 
-![img](./assets/(null))
+> 待补图（AppBarLayout 吸顶效果） · 原文件 `(null)`
 
 AppbarLayout的部分在列表往下滚动时会先收起再吸顶
 
@@ -322,9 +322,9 @@ CoordinatorLayout是基于NestedScrollingParent2，子列表如果实现了Neste
 
 #### 方案1:两个双层嵌套递归实现三层嵌套
 
-![img](./assets/(null)-20240710112341034.(null))
+![img](./assets/touch-20240710112341034.png)
 
-![img](./assets/(null)-20240710112341033.(null))
+![img](./assets/touch-20240710112341033.png)
 
 ##### 案例 即刻apphttps://cloud.tencent.com/developer/article/1740282
 
