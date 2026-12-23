@@ -70,7 +70,7 @@ int x = 4242;
 
 在类文件中，每个常量前面都有一个标识其类型的字节。例如，整数常量的类型为3：
 
-```
+```java
 CONSTANT_Integer_info {
     u1 tag;     // = 3
     u4 bytes;
@@ -161,7 +161,7 @@ method_info {
 
 方法的类型描述符建立在字段描述符的基础上，并具有以下形式 (<参数 1 描述符> <参数 2 描述符>) <返回类型>，其中 V 用于表示 void 方法。例如：
 
-```Java
+```java
 // descriptor: (I)J
 long method(int a)
 
@@ -360,7 +360,7 @@ Constant pool:
 
 我们以 add 方法部分来看：
 
-```Java
+```java
 public int add();
     descriptor: ()I
     flags: ACC_PUBLIC
@@ -385,7 +385,7 @@ add 方法没有参数，但是 args_size = 1，这是因为非静态方法被�
 
 再看上述例子 add 方法的字节码和相应过程图：
 
-```Java
+```java
 public int add();
     descriptor: ()I
     flags: ACC_PUBLIC
@@ -415,7 +415,7 @@ public int add();
 
 举例：
 
-```Java
+```java
 java代码                               ->      字节码描述符
 void init()                           ->      ()V
 void test(Object o, long l)           ->      (Ljava/lang/object;J)V
@@ -468,7 +468,7 @@ opcode 占用一个字节，也就是说最多支持 256 个指令。有些指�
 
 再看上述 System.out.println(result) 对应的字节码
 
-```Java
+```java
 3: aload_0
 9: getstatic     #3                  // Field java/lang/System.out:Ljava/io/PrintStream;
 12: iload_3   
@@ -669,7 +669,7 @@ final class BasicClass {
 
 可以读取得到：
 
-```
+```text
 The readed class file is: 
  Class com/ss/example/BasicClass (extends java/lang/Object) version: Jdk8
 Constant pool: (size: 55)

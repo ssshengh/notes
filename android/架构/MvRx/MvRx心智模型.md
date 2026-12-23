@@ -142,6 +142,3 @@ MvRx 为配合 Async，在`MvRxViewModel`中提供了一个非常好用的扩展
 上面四个组成部分中，他们的关系如下：
 
 ![1591191289996_74f537aa5ba9cbb6b55f333f1a42acb8.png~tplv-93o7bpds8j-compressed](../assets/1591191289996_74f537aa5ba9cbb6b55f333f1a42acb8.png~tplv-93o7bpds8j-compressed.webp)
-
-
-

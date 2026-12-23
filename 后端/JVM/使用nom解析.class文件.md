@@ -39,7 +39,7 @@ Nom 是一个解析器组合库。换句话说，它会提供定义以下内容�
 
 如下图所示：
 
-```
+```text
                                    ┌─► Ok(
                                    │      what the parser didn't touch, // 解析器没有处理的所有内容
                                    │      what matched the regex				// 解析器已经处理完毕的所有内容
@@ -312,7 +312,7 @@ nom 提供了很多[解析器](https://docs.rs/nom/latest/nom/character/complete
 
 解析一个字符串，例如`"(3, -2)"`，我们会将它转换为一个坐标结构体，为了方便处理，我们可以将它分为三个部分：
 
-```
+```text
 (vvvvvvvvvvvvv) # The outer brackets.
   vvvv , vvvv   # The comma, separating values.
     3     -2    # The actual integers.
@@ -431,7 +431,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 | combinator                                                   | Usage                       | Input           | Output                    | Comment                                                      |
 | ------------------------------------------------------------ | --------------------------- | --------------- | ------------------------- | ------------------------------------------------------------ |
 | [take_while](https://docs.rs/nom/latest/nom/bytes/complete/fn.take_while.html) | `take_while(is_alphabetic)` | `"abc123"`      | `Ok(("123", "abc"))`      | 返回其作为参数的谓词返回true时的最长字节 list。take_while1也是如此，但必须返回至少一个字符。take_while_m_n也是如此，但必须返回m到n个字符。 |
-| [take_till](https://docs.rs/nom/latest/nom/bytes/complete/fn.take_till.html) | `take_till(is_alphabetic)`  | `"123abc"`      | `Ok(("abc", "123"))`      | 返回其作为参数的谓词返回true 之前的最长字节或字符 list。take_till1 做相同的事情，但必须返回至少一个字符。这与 take_while 的行为相反：`take_till(f)` 等价于 `take_while(|c| !f(c))` |
+| [take_till](https://docs.rs/nom/latest/nom/bytes/complete/fn.take_till.html) | `take_till(is_alphabetic)`  | `"123abc"`      | `Ok(("abc", "123"))`      | 返回其作为参数的谓词返回true 之前的最长字节或字符 list。take_till1 做相同的事情，但必须返回至少一个字符。这与 take_while 的行为相反：`take_till(f)` 等价于 `take_while(\|c\| !f(c))` |
 | [take_until](https://docs.rs/nom/latest/nom/bytes/complete/fn.take_until.html) | `take_until("world")`       | `"Hello world"` | `Ok(("world", "Hello "))` | 返回最长的字节或字符列表，直到找到提供的标签。take_until1也是这样做的，但必须至少返回一个字符。 |
 
 单个解析器不断的重复一个谓词的很有用，但更有用的是一个组合器，它不断的重复解析器。Nom有多个这样的组合器；其中最明显的是many0，它尽可能多次执行解析器，并返回这些解析的结果 vec。这是一个例子：
@@ -467,9 +467,5 @@ fn main() {
 | [fold_many0](https://docs.rs/nom/latest/nom/multi/fn.fold_many0.html) | `fold_many0(be_u8, \|\| 0, \|acc, item\| acc + item)`        | `[1, 2, 3]`   | `Ok(([], 6))`                         | Applies the parser 0 or more times and folds the list of return values. The `fold_many1` version must apply the child parser at least one time |
 | [fold_many_m_n](https://docs.rs/nom/latest/nom/multi/fn.fold_many_m_n.html) | `fold_many_m_n(1, 2, be_u8, \|\| 0, \|acc, item\| acc + item)` | `[1, 2, 3]`   | `Ok(([3], 3))`                        | Applies the parser between m and n times (n included) and folds the list of return value |
 | [length_count](https://docs.rs/nom/latest/nom/multi/fn.length_count.html) | `length_count(number, tag("ab"))`                            | `"2ababab"`   | `Ok(("ab", vec!["ab", "ab"]))`        | Gets a number from the first parser, then applies the second parser that many times |
-
-
-
-
 
 ## 使用外部的 Err 而不是 nom 内置的

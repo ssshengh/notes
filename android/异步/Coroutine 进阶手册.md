@@ -138,7 +138,7 @@ fun getAllSongs() {
 
 上面的例子中，我们解决此类多 Job 一起完成的方案是使用`async/wait`。
 
-相比于 launch 调用协程时立即开始运行，async 是返回一个类型为Deferred<T>（在我们的例子中是Deferred<List<Song>>）的对象。该 Deferred 通过挂起函数 await 通知开始执行。而当 await 准备好才返回值。
+相比于 launch 调用协程时立即开始运行，async 是返回一个类型为`Deferred<T>`（在我们的例子中是`Deferred<List<Song>>`）的对象。该 Deferred 通过挂起函数 await 通知开始执行。而当 await 准备好才返回值。
 
 ### 当不能够访问到 scope 时（以 repo 为例）
 

@@ -126,7 +126,7 @@ class MainActivity : FragmentActivity() {
 }
 ```
 
-```kotlin
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -482,9 +482,9 @@ button?.setOnClickListener {
 [ObjectAnimator 示例](./video/demo3_objectAnimatior.mp4)
 
 它内部的执行过程大概有三步:
-1.根据动画的参数,将初始值平滑过渡到结束值;
-2.过渡过程中,同时通过反射调用set方法改变设置的属性住值;
-3.触发View的重绘,使属性的修改生效。
+1. 根据动画的参数,将初始值平滑过渡到结束值;
+2. 过渡过程中,同时通过反射调用set方法改变设置的属性住值;
+3. 触发View的重绘,使属性的修改生效。
 
 #### 设置插值器和监听器
 
@@ -575,8 +575,6 @@ button?.setOnClickListener {
     animator.start()
 }
 ```
-
-
 
 ### AnimatorSet
 

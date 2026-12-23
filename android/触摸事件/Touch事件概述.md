@@ -318,7 +318,7 @@ google官方提供了一个方便实现MaterialDesign悬浮吸顶的组件
 
 AppbarLayout的部分在列表往下滚动时会先收起再吸顶
 
-```Kotlin
+```kotlin
 public class CoordinatorLayout extends ViewGroup implements NestedScrollingParent2{}
 ```
 
@@ -374,8 +374,6 @@ CoordinatorLayout是基于NestedScrollingParent2，子列表如果实现了Neste
   - 为啥不做三层嵌套：成本过高，没必要
   - 为啥让上两层耦合：AppbarLaout内部实现下拉刷新成本不高，比较独立
 
-
-
 #### 方案3:滑动交互降级、三层嵌套拆分为双层嵌套和滑动冲突
 
 问题是三个容器之间直接滑动嵌套，那咱简单点，两个容器之间嵌套，和第三个容器冲突
@@ -405,7 +403,7 @@ CoordinatorLayout是基于NestedScrollingParent2，子列表如果实现了Neste
 - 解决方案：在触摸屏幕时，通过反射获取appbarlayout的惯性事件字段，手动取消。**如果有类似的问题，可以直接复制粘贴代码**
 - 注意：android8前后，控制appbarlayout惯性滑动的字段不同，需要区分一下
 
-```Kotlin
+```kotlin
 class NestedScrollHeaderBehavior(context: Context?, attrs: AttributeSet?) :
     AppBarLayout.Behavior(context, attrs) {
 
@@ -623,7 +621,7 @@ class NestedScrollHeaderBehavior(context: Context?, attrs: AttributeSet?) :
 
 解决：自定义viewpager，不抢占竖向滑动
 
-```Kotlin
+```kotlin
 open class DisInterceptVerticalScrollViewPager: SSViewPager {
 
     constructor(context: Context?) : super(context)
@@ -653,7 +651,7 @@ open class DisInterceptVerticalScrollViewPager: SSViewPager {
 
 解决：如果是下滑，保证recyclerview的滑动事件是向下的
 
-```Kotlin
+```kotlin
 //behavior
 override fun onNestedPreScroll(coordinatorLayout: CoordinatorLayout, child: AppBarLayout,
                                target: View, dx: Int, dy: Int, consumed: IntArray, type: Int) {

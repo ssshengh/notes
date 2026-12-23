@@ -11,8 +11,6 @@ aliases:
 
 # Transform 介绍及例子
 
-
-
 由 Android 的编译过程可知，只要在生成 class 文件之后，dex 文件之前进行拦截，就可以拿到当前应用程序中所有的.class文件，再去借助ASM之类的库，就可以遍历这些.class文件中所有方法，再根据一定的条件找到需要的目标方法，最后进行修改并保存，就可以插入我们的埋点代码。
 
 核心就是：Transform 是提供给我们接触到 .class 文件的工作，而实际上要修改 .class 文件或者生成新的 .class 文件需要 ASM 等方式。
@@ -174,7 +172,7 @@ public class TransformManager extends FilterableStreamCollection {
 
 返回的内容即指定该Transform的查看input文件的作用域:
 
-```
+```java
     @Override
     public Set<? super QualifiedContent.Scope> getReferencedScopes() {
         return TransformManager.SCOPE_FULL_PROJECT;

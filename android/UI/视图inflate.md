@@ -9,8 +9,6 @@ aliases:
 
 # 视图 inflate 过程
 
-
-
 在开发中，对于 `LayoutInflater` 的 `inflate()` 方法，它的作用是把 xml 布局转换为对应的 `View` 对象，我们几乎天天在用。但是，对于 `inflate()` 方法的参数，是比较令人迷惑的。即便是看了文档的解释，依然不能解开迷惑。其实最关键的问题是：
 
 - `ViewGroup root` 参数的作用是什么，为什么有时候可以传 `null`，有时候却不可以？
@@ -150,7 +148,7 @@ public LayoutParams(Context c, AttributeSet attrs) {
 
 7. `if (root == null || !attachToRoot)` 判断，由于 attachToRoot 为 false，所以判断为 true，进入 if 语句，到达 `result = temp;`，也就是把根**节点控件对象(temp)赋值给了 result 变量**。
 
-8. `return result;`，返回的就是根节点对象（result == temp）。
+8. `return result;`，返回的就是根节点对象（`result == temp`）。
 
 结论：返回的是 xml 布局的**根节点 View 对象**，并且对象上拥有根节点上的布局参数。
 
@@ -215,6 +213,7 @@ public LayoutParams(Context c, AttributeSet attrs) {
     android:layout_height="wrap_content" />
 </LinearLayout>
 ```
+
 CustomView 类如下：
 
 
@@ -287,6 +286,7 @@ ViewGroup root 不为 null 且 boolean attachToRoot 为 true，根节点不是 m
     android:layout_height="wrap_content" />
 </merge>
 ```
+
 代码中填充修改后的布局：
 
 ```java
@@ -323,6 +323,7 @@ public class FragmentInflateActivity extends AppCompatActivity {
     }
 }
 ```
+
 对应的 fragment_inflate_activity.xml：
 
 ```xml
@@ -356,6 +357,7 @@ public class MyFragment extends Fragment {
     }    
 }
 ```
+
 my_fragment.xml 如下：
 
 ```xml
@@ -380,7 +382,7 @@ my_fragment.xml 如下：
 
 注意看到在 onCreateView() 方法中打印的一行日志：
 
-```
+```text
 D/MyFragment: onCreateView: container=android.widget.FrameLayout{d613ebe V.E...... ......ID 0,0-0,0 #7f07005c app:id/fl_container}
 ```
 
@@ -480,7 +482,7 @@ public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
 打印信息如下：
 
-```
+```text
 onCreateViewHolder: parent=androidx.recyclerview.widget.RecyclerView{2e97f7b VFED..... .F....ID 0,0-1440,2048 #7f070081 app:id/recycler_view}
 ```
 
@@ -488,7 +490,7 @@ onCreateViewHolder: parent=androidx.recyclerview.widget.RecyclerView{2e97f7b VFE
 
 如果把 inflate() 方法的第三个参数 attachToRoot 改为 true，程序会崩溃：
 
-```
+```text
 E/AndroidRuntime: FATAL EXCEPTION: main
     Process: com.example.layoutinflaterinflateparamstudy, PID: 26322
     java.lang.IllegalStateException: ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)
@@ -520,8 +522,3 @@ alertDialog.show();
 ```
 
 这时对应的是第三组情况，返回的是没有布局参数信息的根节点 View 对象，也就是说，在 R.layout.dialog 中根节点的布局参数信息都是丢失。AlertDialog 会负责创建布局参数信息。
-
-
-
-
-

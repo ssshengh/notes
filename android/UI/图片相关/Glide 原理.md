@@ -21,7 +21,7 @@ implemention('com.github.bumptech.glide:okhttp3-integration:4.9.0')
 
 除此之外还有几个常用的库：
 
-```
+```text
 // glide okhttp 支持
 com.github.bumptech.glide:okhttp3-integration:4.9.0
 // glide 编译器，使用集成库或配置 glide 才使用
@@ -134,8 +134,6 @@ Glide 主要分为几大部分：
 7. Transformation，用于执行圆角、旋转等图片变换操作，需要注意的是，这些变换不会应用到占位符中
 8. Transition，用于执行过渡动画效果
 9. ResourceTranscoder，用于将转换资源类型，比如将 Bitmap 转换为 Drawable
-
-
 
 ## 核心流程图
 

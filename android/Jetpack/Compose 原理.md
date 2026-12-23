@@ -19,7 +19,7 @@ tags:
 
 ### 描述成树状结构的UI
 
-我们都知道，**UI** **可以简单描述为一个经由数据转换而成的一个树状的数据结构**。
+我们都知道，**UI 可以简单描述为一个经由数据转换而成的一个树状的数据结构**。
 
 Compose 也好，React、Flutter 也好，这些声明式 UI 框架的代码本质上都是对一颗树形结构的描述。
 
@@ -82,7 +82,7 @@ children.add(node1).apply {
 }
 ```
 
-Composer 就是被提出解决这个复杂的插入问题的抽象。Compose 使用了一个全局的 Composer 对象作为一个管理员，帮助进行上面的插入操作。**Composer 类似于一个指针，它指向树的当前要插入的节点，只需要调用 emit 函数，它就会把节点插入到这个维护的当前节点上。**我们可以用伪代码表示如下：
+Composer 就是被提出解决这个复杂的插入问题的抽象。Compose 使用了一个全局的 Composer 对象作为一个管理员，帮助进行上面的插入操作。**Composer 类似于一个指针，它指向树的当前要插入的节点，只需要调用 emit 函数，它就会把节点插入到这个维护的当前节点上**。我们可以用伪代码表示如下：
 
 ```kotlin
 class ComposerImpl(root: Node): Composer {
@@ -343,7 +343,7 @@ public static final void HelloCompose(
 1. 给可组合函数添加了一个 changed 参数，用来帮助判断函数当前执行时传入的参数，与上一次执行时传入的参数是否相同，如果不相同则需要重新执行当前函数。
 2. 即使两次执行该可组合函数调用的参数是一样的，该函数同样未必可以被跳过执行。因为该函数可能使用了一些会发生改变的 State 等，导致函数在两次执行时结果并不相同。因此编译器还会通过添加对应代码，用来判断该函数是否可以被跳过执行( getSkipping )，从而决定可组合函数是否需要被重新执行。
 
-```Java
+```java
 boolean dirty = $composer.changed(changed);
 if (dirty || !$composer.getSkipping()) {
    Colum(...)
@@ -358,31 +358,29 @@ Compose 中用于缓存函数的各种执行信息的数据结构，就是 Gap B
 
 所谓的 Gap Buffer，其实是文本编辑器中常用的一个数据结构。将正在编辑的内容看成一个**一维数组**，这个数组是一个 buffer，但是一维数组实际的空间会比实际编辑的内容所需的空间要大，这些没有用到的空间就是一个 gap。这个 gap 会帮助进行文本的实际插入、删除和移动。
 
-
-
 下面通过 [wiki](https://en.wikipedia.org/wiki/Gap_buffer) 上举的例子具体看看其流程：
 
 如下面这段文本，方括号之间的空格表示 gap，实际编辑时，这些 gap 是不对用户可见的，`[`所在的位置可以看作是鼠标光标的位置
 
-```
+```text
 This is the way [                     ]out.
 ```
 
 在插入时会优先在 gap 中插入：
 
-```Plain%20Text
+```text
 This is the way the world started [   ]out.
 ```
 
 当**移动鼠标光标**时实际上也移动了gap：
 
-```Plain%20Text
+```text
 This is the way the world [   ]started out.
 ```
 
 当 gap 被占满时需要对 gap 进行扩容：
 
-```Plain%20Text
+```text
 This is the way the world as we know it [                   ]started out.
 ```
 
@@ -548,7 +546,7 @@ SingleText 中的 Text 调用等也会产生 Group 对象，实际构建的 Grou
 
 ## 更新节点树
 
-当状态发生变化时，Compose 会重建 UI 的树型结构，并基于所管理的节点树去刷新 UI。出于性能考虑，节点树需要重建时，会使用一些 diff 的技术对其进行“差量更新”，避免“全量重建”。Compose 团队所采纳的方法是使用 **位置记忆化** **（Positional Memoization）**的概念：所谓的位置记忆化，其实是一种指令式的思想：
+当状态发生变化时，Compose 会重建 UI 的树型结构，并基于所管理的节点树去刷新 UI。出于性能考虑，节点树需要重建时，会使用一些 diff 的技术对其进行“差量更新”，避免“全量重建”。Compose 团队所采纳的方法是使用 **位置记忆化**（**Positional Memoization**）的概念：所谓的位置记忆化，其实是一种指令式的思想：
 
 * Compose 的 runtime 就相当于是一个 Composer（读写头）工作在一个SlotTable（纸带）上。
 
@@ -711,7 +709,7 @@ fun MyTexts(a: Boolean
 
 上面的注释是当函数第一次执行时，假设 a 的值为`true`。此时并没有相应的缓存，因此执行完后缓存中的 Group 数组为：
 
-```
+```text
 100 | 200 | SingleText
 ```
 
@@ -755,13 +753,13 @@ fun MyTexts(a: Boolean
 
 此时 Group 变化为（因为存在了 200 和 SingleText 因此避开了创建 300 和 800）：
 
-```
+```text
 100 | 200 | SingleText | Button
 ```
 
 这时候结果不符合预期，我们期望的结果应该是：
 
-```
+```text
 100 | 300 | 800 | Button
 ```
 
@@ -773,7 +771,7 @@ fun MyTexts(a: Boolean
 
 再来看一遍上面 MyTexts 函数的执行过程，我们假设第一次执行 a 为`true`：
 
-```
+```text
 100 | 200 | SingleText
 ```
 
@@ -784,25 +782,25 @@ fun MyTexts(a: Boolean
 
 这个创建过程会利用到 Gap Buffer 的特性，编译器会将 Gap 移动到当前位置：
 
-```
+```text
 100 | Gap | 200 | SingleText
 ```
 
 在 Gap 中插入，然后移动 Gap：
 
-```
+```text
 100 | 300 | Gap | 200 | SingleText
 ```
 
 3. 创建 Group 800 以及 Button 时，同样发现缓存中不存在，因此继续在 Gap 中插入：
 
-```
+```text
 100 | 300 | 800 | Button | Gap | 200 | SingleText
 ```
 
 4. 继续往后执行时，发现不再有新的代码执行，而后面缓存中仍有内容，可以知道后面缓存中的内容已失效，因此直接删除：
 
-```
+```text
 100 | 300 | 800 | Button | Gap （后面删除了）
 ```
 
@@ -876,6 +874,7 @@ startMoveableGroup 的参数中除了 GroupKey 还**传入了一个辅助的 Dat
 * for 的情况，Compose 使用了 startMovableGroup；
 
 此外，还有个需要注意的，上面每一个 compose 函数，其实编译出来的代码前都有 startRestartGroup，这使得每个 Composable 函数都可以单独参与重组。我们看下 startRestartGroup 方法：
+
 ```kotlin
 //Composer.kt
 fun startRestartGroup(key: Int): Composer {
@@ -960,8 +959,8 @@ private fun start(key: Int, objectKey: Any?, isNode: Boolean, data: Any?) {
 
 > start 方法有四个参数：
 >
-> * `key`: 编译期基于代码位置生成的  `$key``
-> * ``objectKey`: 使用 `key{}` 添加的辅助 key
+> * `key`: 编译期基于代码位置生成的 `$key`
+> * `objectKey`: 使用 `key{}` 添加的辅助 key
 > * `isNode`：当前 Gorup 是否是一个 Node，在 startXXXNode 中，此处会传入 true
 > * `data`：当前 Group 是否有一个数据，在 startProviers 中会掺入 providers
 
