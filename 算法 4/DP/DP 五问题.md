@@ -1,3 +1,12 @@
+---
+tags:
+  - 算法/动态规划
+aliases:
+  - 动态规划的五个问题
+相关笔记:
+  - "[[算法 4/DP/路径DP/基础路径问题]]"
+---
+
 # 如何确定一个问题是 DP 问题
 
 > 来自 [三叶](https://leetcode.cn/leetbook/read/path-problems-in-dynamic-programming/rtd7d2/)

@@ -1,3 +1,11 @@
+---
+tags:
+  - Rust/语言与内存
+相关笔记:
+  - "[[android/Android中使用Rust库/基础|Android 中使用 Rust 库]]"
+  - "[[rust/language/手动操作内存时的指针选取]]"
+---
+
 # Rust 内存布局
 
 # 内存概述

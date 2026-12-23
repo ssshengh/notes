@@ -1,3 +1,12 @@
+---
+tags:
+  - Android/稳定性
+aliases:
+  - Native Crash 入门
+相关笔记:
+  - "[[稳定性/基础/Anr 触发原理|ANR 触发原理]]"
+---
+
 # Android-Native崩溃入门
 
 Native崩溃问题一直是困扰APP开发工程师的大难题，遇到问题往往无从入手。

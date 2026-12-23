@@ -1,3 +1,10 @@
+---
+tags:
+  - Android/视图与交互
+aliases:
+  - TextView 相关问题
+---
+
 # TextView 相关坑
 
 # 获取到 Tv 的宽度

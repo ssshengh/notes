@@ -1,3 +1,14 @@
+---
+tags:
+  - 后端/JVM
+aliases:
+  - 解析 class 文件
+相关笔记:
+  - "[[后端/JVM/readme|用 Rust 实现 JVM]]"
+  - "[[后端/JVM/使用nom解析.class文件|用 nom 解析 class 文件]]"
+  - "[[后端/JVM/ASM]]"
+---
+
 # Java8 的 .class 文件
 
 > [官方文档](https://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html)

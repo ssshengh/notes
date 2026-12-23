@@ -1,3 +1,12 @@
+---
+tags:
+  - Android/绘制与动画
+aliases:
+  - Android 动画入门
+相关笔记:
+  - "[[android/UI/动画小 case|动画示例]]"
+---
+
 # Android 常用动画
 
 ## 概览

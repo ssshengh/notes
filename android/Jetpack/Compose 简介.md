@@ -1,3 +1,11 @@
+---
+tags:
+  - Android/JetpackCompose
+相关笔记:
+  - "[[android/Jetpack/状态|Compose 状态]]"
+  - "[[android/Jetpack/组件/MaterialTheme]]"
+---
+
 # Compose 概念
 
 ## 前言

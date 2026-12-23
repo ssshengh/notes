@@ -1,3 +1,12 @@
+---
+tags:
+  - 后端/JVM
+相关笔记:
+  - "[[android/gradle/transform|Gradle Transform]]"
+  - "[[后端/JVM/解析class文件|解析 class 文件]]"
+  - "[[后端/JVM/ASM（旧稿）]]"
+---
+
 # ASM 学习
 
 > [字节码操作码科普](https://www.bilibili.com/read/cv13433468/)

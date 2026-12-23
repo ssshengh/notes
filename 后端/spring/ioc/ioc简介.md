@@ -1,3 +1,12 @@
+---
+tags:
+  - 后端/Spring
+aliases:
+  - IoC 简介
+相关笔记:
+  - "[[后端/spring/ioc/ioc使用|IoC 使用]]"
+---
+
 # IOC
 
 IOC(Inversion of control) 即控制反转，为 Spring 里面的重要概念，也是最需要掌握的跨语言知识及工程方法。

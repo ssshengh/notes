@@ -1,3 +1,14 @@
+---
+tags:
+  - Android/视图与交互
+  - 待补图
+aliases:
+  - View 三过程
+相关笔记:
+  - "[[android/UI/视图inflate|视图加载与 inflate]]"
+  - "[[android/UI/List 相关/RecyclerView使用及渲染原理|RecyclerView 使用及渲染原理]]"
+---
+
 # View 三过程
 
 View的三大流程依次为**measure(测量)—>layout(布局)—>draw(绘制)**。

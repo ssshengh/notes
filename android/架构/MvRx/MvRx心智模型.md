@@ -1,3 +1,13 @@
+---
+tags:
+  - Android/架构
+aliases:
+  - MvRx 心智模型
+相关笔记:
+  - "[[android/Jetpack/状态|Compose 状态]]"
+  - "[[android/架构/MvRx/简介及使用例子|MvRx 简介与示例]]"
+---
+
 # MvRx 心智模型
 
 ## 基本组成部分

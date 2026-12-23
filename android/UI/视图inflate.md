@@ -1,3 +1,12 @@
+---
+tags:
+  - Android/视图与交互
+aliases:
+  - 视图加载与 inflate
+相关笔记:
+  - "[[android/UI/View三过程|View 三过程]]"
+---
+
 # 视图 inflate 过程
 
 

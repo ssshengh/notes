@@ -1,3 +1,12 @@
+---
+tags:
+  - Android/稳定性
+aliases:
+  - ANR 触发原理
+相关笔记:
+  - "[[稳定性/基础/NativeCrash 入门|Native Crash 入门]]"
+---
+
 # Android ANR 触发原理
 
 ## 概述

@@ -1,3 +1,10 @@
+---
+tags:
+  - Android/JetpackCompose
+相关笔记:
+  - "[[android/Jetpack/状态|Compose 状态]]"
+---
+
 # Compose 原理
 
 ## 心智模型

@@ -1,3 +1,13 @@
+---
+tags:
+  - Android/协程与Flow
+aliases:
+  - Kotlin 异步
+相关笔记:
+  - "[[android/异步/Coroutine 进阶手册]]"
+  - "[[android/异步/Flow]]"
+---
+
 # Kotlin 中的异步
 
 ## 基础组件

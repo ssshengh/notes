@@ -1,3 +1,10 @@
+---
+tags:
+  - Android/视图与交互
+aliases:
+  - LinearLayout 的坑
+---
+
 # LinerLayout 的坑
 
 ## layout weight 设置的坑

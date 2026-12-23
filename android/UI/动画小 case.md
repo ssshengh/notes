@@ -1,3 +1,12 @@
+---
+tags:
+  - Android/绘制与动画
+aliases:
+  - 动画示例
+相关笔记:
+  - "[[android/UI/Android动画入门|Android 动画入门]]"
+---
+
 # 安卓动画实现
 
 在安卓中实现一个动画效果，主要是通过一个`ValueAnimator`库完成的。

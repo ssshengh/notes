@@ -1,3 +1,12 @@
+---
+tags:
+  - Android/组件
+aliases:
+  - Lifecycle 与 ViewModel
+相关笔记:
+  - "[[android/lifecyle/基础|生命周期组件基础]]"
+---
+
 
 
 # 生命周期组件以及 ViewModel

@@ -1,3 +1,10 @@
+---
+tags:
+  - 后端/JVM
+相关笔记:
+  - "[[后端/JVM/ASM]]"
+---
+
 # ASM 学习
 
 > [字节码操作码科普](https://www.bilibili.com/read/cv13433468/)

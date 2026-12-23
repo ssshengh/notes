@@ -1,3 +1,14 @@
+---
+tags:
+  - Android/构建与跨语言调用
+  - 待补图
+aliases:
+  - Gradle Transform
+相关笔记:
+  - "[[android/gradle/插件|Gradle 插件]]"
+  - "[[后端/JVM/ASM]]"
+---
+
 # Transform 介绍及例子
 
 

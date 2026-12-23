@@ -1,3 +1,8 @@
+---
+tags:
+  - Android/绘制与动画
+---
+
 ## 参考文档
 
 > 1. https://juejin.cn/post/6882536990400020494#heading-15

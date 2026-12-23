@@ -1,3 +1,12 @@
+---
+tags:
+  - Rust/异步
+aliases:
+  - 异步任务取消
+相关笔记:
+  - "[[rust/异步/异步代码里的阻塞]]"
+---
+
 # 异步 task 的 cancel
 
 # Future 以及 Task

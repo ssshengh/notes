@@ -1,3 +1,12 @@
+---
+tags:
+  - Rust/并发数据结构
+aliases:
+  - 工作窃取队列
+相关笔记:
+  - "[[rust/并发数据结构/BackOff]]"
+---
+
 # Crossbeam::Deque
 
 # Buffer 与 Inner

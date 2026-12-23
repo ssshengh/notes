@@ -1,3 +1,10 @@
+---
+tags:
+  - Android/Kotlin
+aliases:
+  - Kotlin 编译器
+---
+
 ## Kotlin
 
 Kotlin 编译器以及 KCP 可以参考这篇文档：https://juejin.cn/post/7153076275207208991

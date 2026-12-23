@@ -1,3 +1,10 @@
+---
+tags:
+  - Android/协程与Flow
+相关笔记:
+  - "[[android/异步/kotlin 异步|Kotlin 异步]]"
+---
+
 ## 协程名词
 
 **Coroutine Context**：来自于 coroutine 官方文档的解释是，该上下文是一个各种元素的集合。而其中主要元素是 Job。

@@ -1,3 +1,15 @@
+---
+tags:
+  - 后端/Spring
+aliases:
+  - IoC 使用
+相关笔记:
+  - "[[后端/spring/ioc/ioc简介|IoC 简介]]"
+  - "[[后端/spring/ioc/Bean作用域|Bean 作用域]]"
+  - "[[后端/spring/ioc/BeanName生成原理|BeanName 生成原理]]"
+  - "[[后端/spring/ioc/条件注解]]"
+---
+
 # Ioc 使用及分析
 
 对于单纯使用 IOC 能力的模块，我们只需要依赖 context 即可，如果再额外依赖 core 啥的会导致依赖链很奇怪，升级的时候出现大量问题：

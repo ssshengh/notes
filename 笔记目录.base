@@ -1,0 +1,85 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.path != "README.md"
+    - file.path != "欢迎.md"
+    - file.path != "创建链接.md"
+    - '!file.inFolder("copilot")'
+properties:
+  file.name:
+    displayName: 笔记
+  file.folder:
+    displayName: 文件夹
+  file.mtime:
+    displayName: 最近编辑
+  note.aliases:
+    displayName: 别名
+  note.tags:
+    displayName: 标签
+views:
+  - type: table
+    name: 全部笔记
+    order:
+      - file.name
+      - file.folder
+      - tags
+      - aliases
+    sort:
+      - property: file.folder
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 260
+      file.folder: 220
+      note.tags: 210
+  - type: table
+    name: 最近编辑
+    order:
+      - file.name
+      - file.mtime
+      - file.folder
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 260
+      file.mtime: 180
+      file.folder: 220
+  - type: table
+    name: 按文件夹
+    groupBy:
+      property: file.folder
+      direction: ASC
+    order:
+      - file.name
+      - aliases
+      - tags
+    columnSize:
+      file.name: 260
+      note.aliases: 220
+      note.tags: 210
+  - type: table
+    name: 待补图
+    filters:
+      and:
+        - file.hasTag("待补图")
+    order:
+      - file.name
+      - file.folder
+      - aliases
+    columnSize:
+      file.name: 260
+      file.folder: 220
+      note.aliases: 230
+  - type: table
+    name: 待写
+    filters:
+      and:
+        - file.size == 0
+    order:
+      - file.name
+      - file.folder
+    columnSize:
+      file.name: 260
+      file.folder: 220

@@ -1,3 +1,12 @@
+---
+tags:
+  - RTC
+aliases:
+  - RTC 基础
+相关笔记:
+  - "[[RTC/Quci 协议|QUIC 协议]]"
+---
+
 # 基本介绍
 
 WebRTC（Web Real-Time Communication）是Google在2010年以6829万美元从Global IP Solutions公司购买，并于2011年将其开源。

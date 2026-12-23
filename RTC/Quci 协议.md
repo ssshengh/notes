@@ -1,3 +1,13 @@
+---
+tags:
+  - RTC
+aliases:
+  - QUIC 协议
+相关笔记:
+  - "[[RTC/RTC基础|RTC 基础]]"
+  - "[[RTC/TLS]]"
+---
+
 # Quic 协议
 
 ## 背景和简介

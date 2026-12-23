@@ -1,3 +1,12 @@
+---
+tags:
+  - 后端/Spring
+aliases:
+  - BeanName 生成原理
+相关笔记:
+  - "[[后端/spring/ioc/ioc使用|IoC 使用]]"
+---
+
 # BeanName如何自动生成的
 
 ![image-20231007110539204](./assets/image-20231007110539204.png)

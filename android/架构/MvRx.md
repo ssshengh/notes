@@ -1,3 +1,11 @@
+---
+tags:
+  - Android/架构
+相关笔记:
+  - "[[android/架构/MVI]]"
+  - "[[android/架构/MvRx/简介及使用例子|MvRx 简介与示例]]"
+---
+
 # MvRx
 
 基于 Redux 的设计，Android 中出现了 MvRx 框架，对上述概念进行了本地化。它有着四个关键概念：State、ViewModel、View、Async，有着以下关系：

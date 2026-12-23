@@ -1,3 +1,10 @@
+---
+tags:
+  - Android/架构
+相关笔记:
+  - "[[android/架构/MvRx]]"
+---
+
 
 
 # MVI

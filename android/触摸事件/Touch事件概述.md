@@ -1,3 +1,13 @@
+---
+tags:
+  - Android/视图与交互
+  - 待补图
+aliases:
+  - 触摸事件与嵌套滚动
+相关笔记:
+  - "[[android/UI/List 相关/RecyclerView使用及渲染原理|RecyclerView 使用及渲染原理]]"
+---
+
 ## Touch 事件简介
 
 > 参考文档：[【透镜系列】看穿 > NestedScrolling 机制 >](https://blog.rubitree.com/15467469615604.html)

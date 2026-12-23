@@ -1,3 +1,12 @@
+---
+tags:
+  - 后端/JVM
+aliases:
+  - 用 nom 解析 class 文件
+相关笔记:
+  - "[[后端/JVM/解析class文件|解析 class 文件]]"
+---
+
 # Nom 使用
 
 # 简介
